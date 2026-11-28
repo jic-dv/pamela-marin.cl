@@ -82,7 +82,7 @@ export default function Carousel({ label, count, indicator = "counter", classNam
         </div>
       ) : null}
 
-      {indicator === "counter" ? (
+      {indicator === "counter" && count > 1 ? (
         <p aria-live="polite" className={cx("hx-glass-strong inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm text-ink tabular-nums", indicatorClassName)}>
           <span className="font-bold">{index + 1}</span>
           <span aria-hidden="true" className="text-muted">
@@ -93,7 +93,8 @@ export default function Carousel({ label, count, indicator = "counter", classNam
         </p>
       ) : null}
 
-      <div className={cx("flex items-center gap-2", controlsClassName)}>
+      {/* Con una sola diapositiva no hay nada que recorrer. */}
+      <div hidden={count < 2} className={cx("flex items-center gap-2", count < 2 && "hidden!", controlsClassName)}>
         <button type="button" onClick={() => goTo(index - 1)} aria-label="Anterior" title="Mostrar la diapositiva anterior" className={arrow}>
           <Icon name="arrow-left" />
         </button>

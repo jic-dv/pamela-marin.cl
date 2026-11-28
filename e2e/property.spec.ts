@@ -20,6 +20,39 @@ test.describe("detalle de propiedad", () => {
     expect(html).toContain("$159.000.000");
   });
 
+  test("atributos propios de la ficha y su codigo", async ({ page }) => {
+    await page.goto(`/propiedades/${SLUG}`);
+    const features = page.getByRole("region", { name: "Características" });
+    await expect(features.locator("dt")).toHaveText(["Orientación"]);
+    await expect(features.locator("dd")).toHaveText(["Norte"]);
+    await expect(page.getByRole("complementary", { name: "Precio y contacto" })).toContainText("EJ-1210");
+  });
+
+  test("compartir copia la direccion de la ficha y lo avisa", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto(`/propiedades/${SLUG}?utm=x#descripcion`);
+    await page.waitForLoadState("networkidle");
+    const button = page.getByRole("button", { name: "Compartir" });
+    await button.click();
+    await expect(page.getByRole("status").filter({ hasText: "Enlace copiado al portapapeles" })).toBeAttached();
+    const toast = page.locator("[data-toast]");
+    await expect(toast).toBeVisible();
+    // Se copia la direccion limpia, sin parametros ni anclas.
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(new RegExp(`^http://localhost:3100/propiedades/${SLUG}$`));
+    await page.waitForTimeout(400);
+    const results = await new AxeBuilder({ page }).include("article header").analyze();
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+    await expect(toast).toHaveCount(0, { timeout: 6000 });
+  });
+
+  test("compartir sin portapapeles explica como copiar a mano", async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
+    await page.goto(`/propiedades/${SLUG}`);
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("button", { name: "Compartir" }).click();
+    await expect(page.locator("[data-toast]")).toContainText("Cópialo desde la barra de direcciones");
+  });
+
   test("carrusel de relacionadas: excluye la actual y avanza con las flechas", async ({ page }) => {
     await page.goto(`/propiedades/${SLUG}`);
     await page.waitForLoadState("networkidle");

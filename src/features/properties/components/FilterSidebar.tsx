@@ -170,20 +170,22 @@ export default function FilterSidebar({ filters, everything, uf }: FilterSidebar
       <Group title="Superficie de terreno" icon="superficie" open={filters.m2t !== undefined}>
         <Rows label="Superficie de terreno mínima" options={surface("m2t", LAND_OPTIONS, "de terreno")} />
       </Group>
-      <Group title="Características" icon="sparkles">
-        <Rows multiple label="Características" options={first} />
-        {rest.length > 0 ? (
-          <Collapsible
-            title="Mostrar u ocultar el resto de las características"
-            className="mt-1"
-            buttonClassName="min-h-11 gap-2 rounded-xl px-2 text-sm font-semibold text-link hover:bg-sunken"
-            summary={`Ver ${rest.length} más`}
-            openSummary="Ver menos"
-          >
-            <Rows multiple label="Más características" options={rest} />
-          </Collapsible>
-        ) : null}
-      </Group>
+      {amenities.length === 0 ? null : (
+        <Group title="Características" icon="sparkles">
+          <Rows multiple label="Características" options={first} />
+          {rest.length > 0 ? (
+            <Collapsible
+              title="Mostrar u ocultar el resto de las características"
+              className="mt-1"
+              buttonClassName="min-h-11 gap-2 rounded-xl px-2 text-sm font-semibold text-link hover:bg-sunken"
+              summary={`Ver ${rest.length} más`}
+              openSummary="Ver menos"
+            >
+              <Rows multiple label="Más características" options={rest} />
+            </Collapsible>
+          ) : null}
+        </Group>
+      )}
     </div>
   );
 }

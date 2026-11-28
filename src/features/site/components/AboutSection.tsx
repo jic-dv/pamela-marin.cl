@@ -10,7 +10,9 @@ import { SITE, whatsappUrl } from "@/shared/constants/site";
 /** Presentacion de la corredora con collage de fotos, su tarjeta y tres razones para trabajar con ella. */
 export default async function AboutSection() {
   const all = await getAllProperties();
-  const photos = all.filter((property) => property.images[0]).slice(0, 3);
+  // Primero la portada de cada propiedad; con menos de tres, se completa con sus otras fotos.
+  const shots = all.flatMap((property) => property.images.map((image, position) => ({ property, image, position })));
+  const photos = [...shots.filter((shot) => shot.position === 0), ...shots.filter((shot) => shot.position > 0)].slice(0, 3);
 
   return (
     <section id="nosotros" aria-labelledby="nosotros-title" className="overflow-hidden bg-sunken py-20 md:py-28">
@@ -48,14 +50,12 @@ export default async function AboutSection() {
           </div>
 
           <div data-reveal className="relative grid h-[24rem] grid-cols-5 grid-rows-2 gap-3 sm:h-[30rem]">
-            {photos.map((property, index) => {
-              const image = property.images[0];
-              if (!image) return null;
+            {photos.map(({ property, image, position }, index) => {
               return (
-                <div key={property.id} className={`group overflow-hidden rounded-[1.75rem] bg-surface ${index === 0 ? "col-span-3 row-span-2" : "col-span-2"}`}>
+                <div key={image.src} className={`group overflow-hidden rounded-[1.75rem] bg-surface ${index === 0 ? "col-span-3 row-span-2" : "col-span-2"}`}>
                   <Media
                     src={image.src}
-                    alt={`${property.type.label} en ${property.location.city.label}: foto de ejemplo`}
+                    alt={`${property.type.label} en ${property.location.city.label}: foto ${position + 1}`}
                     title={property.title}
                     width={640}
                     height={640}

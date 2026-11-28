@@ -1,6 +1,6 @@
 import { getAllProperties } from "@/features/properties/services/properties";
 import { priceSuffix } from "@/features/properties/utils/operation";
-import { SERVICES } from "@/features/site/content";
+import { SERVICES, STAFF } from "@/features/site/content";
 import { SITE } from "@/shared/constants/site";
 import { formatPrice } from "@/shared/lib/format";
 import { absoluteUrl } from "@/shared/lib/seo";
@@ -24,6 +24,7 @@ export async function GET() {
     "",
     "## Servicios",
     ...SERVICES.map((service) => `- ${service.title}: ${service.text}`),
+    `- ${STAFF.title.map((part) => part.text).join("")}. ${STAFF.lead} ${STAFF.place}: ${STAFF.services.map((service) => service.name.toLowerCase()).join(", ")}`,
     "",
     "## Paginas",
     `- [Inicio y listado de propiedades](${absoluteUrl("/")}): filtros por tipo, zona, precio en pesos o UF y dormitorios`,

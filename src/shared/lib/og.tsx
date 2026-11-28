@@ -25,6 +25,15 @@ export async function remoteImage(src: string, params: Record<string, string>): 
   }
 }
 
+const PHOTOS_URL = "/images/propiedades/";
+
+/** Foto de una ficha recortada a la medida pedida: se lee del disco si es propia, o se pide si es remota. */
+export async function propertyPhoto(src: string, width: number, height: number): Promise<string | null> {
+  if (!src.startsWith(PHOTOS_URL)) return remoteImage(src, { w: String(width), h: String(height), q: "80" });
+  const file = await readFile(join(process.cwd(), "public/images/propiedades", src.slice(PHOTOS_URL.length)));
+  return dataUrl("image/jpeg", await sharp(file).resize(width, height, { fit: "cover" }).jpeg({ quality: 82 }).toBuffer());
+}
+
 export async function portraitImage(): Promise<string> {
   return dataUrl("image/png", await readFile(join(process.cwd(), "public/images/pamela-marin/pamela-marin-og.png")));
 }

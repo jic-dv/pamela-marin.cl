@@ -71,12 +71,14 @@ export default function CardCarousel({ label, count, header, children }: CardCar
   };
 
   const last = Math.min(count, state.first + state.visible);
+  // Si todas las tarjetas caben no hay nada que recorrer: sin flechas ni barra de avance.
+  const still = state.atStart && state.atEnd;
 
   return (
     <div role="group" aria-roledescription="carrusel" aria-label={label}>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="min-w-0">{header}</div>
-        <div className="flex items-center gap-2">
+        <div className={cx("flex items-center gap-2", still && "hidden")}>
           <button type="button" onClick={() => page(-1)} disabled={state.atStart} aria-label="Anteriores" title="Ver las propiedades anteriores" className={cx(arrow, "group")}>
             <Icon name="arrow-left" className="size-5" />
           </button>
@@ -95,7 +97,7 @@ export default function CardCarousel({ label, count, header, children }: CardCar
         {children}
       </ul>
 
-      <div className="mt-2 flex items-center gap-4">
+      <div className={cx("mt-2 flex items-center gap-4", still && "hidden")}>
         <span aria-hidden="true" className="relative h-1 flex-1 overflow-hidden rounded-full bg-line">
           <span ref={thumb} className="absolute inset-0 origin-left rounded-full bg-ink transition-transform duration-200 ease-(--ease-standard)" />
         </span>

@@ -4,7 +4,7 @@ import type { Property } from "@/features/properties/schemas/property";
 import { getPropertyFromParam } from "@/features/properties/services/properties";
 import { priceSuffix } from "@/features/properties/utils/operation";
 import { formatPrice } from "@/shared/lib/format";
-import { OG_BACKGROUND, OG_COLORS, OG_SIZE, ogBrand, remoteImage, toJpeg } from "@/shared/lib/og";
+import { OG_BACKGROUND, OG_COLORS, OG_SIZE, ogBrand, propertyPhoto, toJpeg } from "@/shared/lib/og";
 
 type Params = Promise<{ slug: string }>;
 
@@ -21,7 +21,7 @@ export async function generateImageMetadata({ params }: { params: Params }) {
 export default async function PropertyOpengraphImage({ params }: { params: Params }) {
   const property = await getPropertyFromParam((await params).slug);
   const cover = property?.images[0]?.src;
-  const [brand, photo] = await Promise.all([ogBrand(), cover ? remoteImage(cover, { w: "540", h: "630", q: "80" }) : null]);
+  const [brand, photo] = await Promise.all([ogBrand(), cover ? propertyPhoto(cover, 540, 630) : null]);
   const title = property?.title ?? "";
 
   const image = new ImageResponse(

@@ -20,6 +20,8 @@ function make(overrides: Partial<Property> & { id: string }): Property {
     location: { publicName: "x", city: { slug: "quinchao", label: "Quinchao" }, region: "Los Lagos", lat: 0, lng: 0 },
     facts: { ...emptyFacts, bedrooms: 2 },
     features: [],
+    attributes: [],
+    reference: null,
     images: [],
     ...overrides,
   };

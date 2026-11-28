@@ -21,6 +21,8 @@ function make(id: string, type: string, region: string, city: string, price: num
     location: { publicName: "x", city: { slug: city, label: city }, region, lat: 0, lng: 0 },
     facts: emptyFacts,
     features: [],
+    attributes: [],
+    reference: null,
     images: [],
   };
 }

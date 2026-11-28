@@ -102,7 +102,8 @@ test.describe("home", () => {
 
     // El chip quita el presupuesto; la pestaña "Todas" quita el tipo.
     await page.getByRole("list", { name: "Filtros activos" }).getByRole("link").click();
-    await expect(page).toHaveURL(/\?tipo=terreno#propiedades$/);
+    // Navegacion real con el servidor: con la suite en paralelo puede tardar mas que el plazo por defecto.
+    await expect(page).toHaveURL(/\?tipo=terreno#propiedades$/, { timeout: 15_000 });
     await page.getByRole("navigation", { name: "Tipo de propiedad" }).getByRole("link", { name: /Todas/ }).click();
     await expect(page.getByRole("status").filter({ hasText: "encontradas" })).toHaveText("12 propiedades encontradas", { timeout: 15_000 });
   });
@@ -747,6 +748,21 @@ test.describe("home", () => {
     }
     await expect(footer.getByRole("link", { name: /Pasaje Zúñiga/ })).toHaveAttribute("href", /google\.com\/maps\/search\/Pasaje/);
     await expect(footer.getByRole("link", { name: /pamelamarin\.propiedades@gmail\.com/ })).toHaveAttribute("href", "mailto:pamelamarin.propiedades@gmail.com");
+  });
+
+  test("staff: regularizacion con arquitecta, alcance y consulta por WhatsApp", async ({ page }) => {
+    await page.goto("/");
+    await ready(page);
+    const staff = page.locator("#staff");
+    await staff.scrollIntoViewIfNeeded();
+    await expect(staff.getByRole("heading", { level: 2 })).toHaveText("Regularización y gestión técnica con arquitecta de reconocida trayectoria");
+    await expect(staff.locator("h2 strong")).toHaveText(["Regularización", "gestión técnica"]);
+    await expect(staff.getByRole("list", { name: "Qué regularizamos" }).getByRole("listitem")).toHaveCount(7);
+    await expect(staff.getByRole("link", { name: /Consultar por regularización/ })).toHaveAttribute("href", /wa\.me\/56959730585/);
+    const photo = staff.locator("img");
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expectNoAxeViolations(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   });
 
   test("las secciones aparecen en cascada al entrar en pantalla", async ({ page }) => {

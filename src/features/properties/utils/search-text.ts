@@ -26,6 +26,8 @@ export function propertyText(property: Property): string {
       property.location.city.label,
       property.location.region,
       ...property.features,
+      ...property.attributes.flatMap((attribute) => [attribute.label, attribute.value]),
+      property.reference ?? "",
       ...getFactItems(property).flatMap((fact) => [fact.text, fact.label]),
       formatPrice(property.price, property.currency),
       String(property.price),

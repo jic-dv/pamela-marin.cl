@@ -8,6 +8,7 @@ import LazyMap from "@/features/properties/components/LazyMap";
 import PropertyCard from "@/features/properties/components/PropertyCard";
 import PublishedDate from "@/features/properties/components/PublishedDate";
 import PropertyGallery from "@/features/properties/components/PropertyGallery";
+import ShareButton from "@/features/properties/components/ShareButton";
 import { buildPropertyJsonLd } from "@/features/properties/services/json-ld";
 import { getPropertyFromParam, getRelatedProperties } from "@/features/properties/services/properties";
 import { getFactItems } from "@/features/properties/utils/facts";
@@ -56,13 +57,16 @@ export default async function PropertyPage({ params }: PageProps) {
           <div className="container-page">
             <Breadcrumbs current={`${property.type.label} en ${property.location.city.label}`} icon={typeIcon} />
 
-            <header className="mt-7 max-w-4xl">
-              <h1 className="hx-rise text-title font-semibold [--hx-delay:70ms]">{property.title}</h1>
-              <p className="hx-rise mt-3 flex items-start gap-2 text-lg text-muted [--hx-delay:140ms]">
-                <Icon name="pin" className="mt-1 size-5 shrink-0 text-accent" />
-                {place}
-              </p>
-              <PublishedDate date={property.createdAt} className="hx-rise mt-2 pl-7 [--hx-delay:180ms]" />
+            <header className="mt-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+              <div className="max-w-4xl">
+                <h1 className="hx-rise text-title font-semibold [--hx-delay:70ms]">{property.title}</h1>
+                <p className="hx-rise mt-3 flex items-start gap-2 text-lg text-muted [--hx-delay:140ms]">
+                  <Icon name="pin" className="mt-1 size-5 shrink-0 text-accent" />
+                  {place}
+                </p>
+                <PublishedDate date={property.createdAt} className="hx-rise mt-2 pl-7 [--hx-delay:180ms]" />
+              </div>
+              <ShareButton className="hx-rise [--hx-delay:220ms]" />
             </header>
           </div>
         </div>
@@ -100,9 +104,19 @@ export default async function PropertyPage({ params }: PageProps) {
               <DescriptionBlocks blocks={property.description} />
             </DetailSection>
 
-            {property.features.length > 0 ? (
+            {property.features.length > 0 || property.attributes.length > 0 ? (
               <DetailSection id="caracteristicas" icon="list" title="Características">
-                <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {property.attributes.length > 0 ? (
+                  <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                    {property.attributes.map((detail) => (
+                      <div key={detail.label} className="rounded-2xl border border-line p-4">
+                        <dt className="text-xs text-muted">{detail.label}</dt>
+                        <dd className="font-semibold">{detail.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+                <ul className={`grid gap-3 sm:grid-cols-2 xl:grid-cols-3 ${property.attributes.length > 0 && property.features.length > 0 ? "mt-3" : ""}`}>
                   {property.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-3 rounded-2xl border border-line p-3 text-sm font-semibold transition-colors duration-(--duration-enter) hover:border-accent/40 hover:bg-deep">
                       <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-deep text-accent">
@@ -151,7 +165,7 @@ export default async function PropertyPage({ params }: PageProps) {
                   <h2 id="relacionadas-title" className="mt-4 text-title font-semibold">
                     También te puede interesar
                   </h2>
-                  <p className="mt-2 max-w-xl text-muted">Elegidas por tipo, zona y precio parecidos a esta propiedad. Desliza para ver más.</p>
+                  <p className="mt-2 max-w-xl text-muted">Elegidas por tipo, zona y precio parecidos a esta propiedad.{related.length > 3 ? " Desliza para ver más." : ""}</p>
                 </div>
               }
             >

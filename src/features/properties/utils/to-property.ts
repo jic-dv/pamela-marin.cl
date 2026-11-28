@@ -92,6 +92,8 @@ export function toProperty(record: PropertyRecord): Property {
       commonExpenses: toNumber(c.ggcc),
     },
     features: [...new Set(features)],
+    attributes: record.attributes,
+    reference: record.reference ?? null,
     images: [...record.images]
       .sort((a, b) => a.number - b.number || Number(a.id) - Number(b.id))
       .map((image) => ({ id: image.id, src: image.path })),

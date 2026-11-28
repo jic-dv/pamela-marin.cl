@@ -15,11 +15,16 @@ const securityHeaders = [
 const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Solo para e2e: `CATALOG=mock npm run build` publica el catalogo de ejemplo en vez del real.
+  turbopack: process.env.CATALOG === "mock" ? { resolveAlias: { "@/data/properties": "./src/mocks/properties.ts" } } : {},
   images: {
     formats: ["image/avif", "image/webp"],
-    // Fotos de ejemplo (Unsplash, licencia libre). Es el unico host remoto permitido.
+    // Las fotos de las fichas son propias (public/images/propiedades). Unico host remoto: Unsplash (paisaje de la
+    // portada y catalogo de ejemplo de las pruebas).
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-**" }],
   },
+  // La imagen social de cada ficha lee su foto del disco: debe viajar con esa funcion.
+  outputFileTracingIncludes: { "/propiedades/\\[slug\\]/opengraph-image/**": ["./public/images/propiedades/**/*"] },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

@@ -41,10 +41,17 @@ export const characteristicsSchema = z.looseObject({
   isUrbanized: z.boolean().default(false),
 });
 
+/** Foto propia (public/images/propiedades) o remota por https. */
+const photoPath = z.union([z.string().regex(/^\/images\/propiedades\/\d{1,9}\/\d{2,3}\.webp$/), z.url({ protocol: /^https$/ })]);
+
 const namedEntity = z.looseObject({ id: z.number(), name: z.string() });
 
 export const propertyRecordSchema = z.looseObject({
   id: z.string().regex(/^\d{1,9}$/),
+  /** Codigo de la ficha en el sistema de la corredora (ej. "KP618243"). */
+  reference: z.string().min(1).optional(),
+  /** Datos propios de cada propiedad que no tienen un campo fijo: se publican tal cual, como etiqueta y valor. */
+  attributes: z.array(z.object({ label: z.string().min(1), value: z.string().min(1) })).default([]),
   propertyTitle: z.string().min(1),
   propertyDescription: z.string(),
   typeOfOperationId: z.string().min(1),
@@ -67,7 +74,7 @@ export const propertyRecordSchema = z.looseObject({
   images: z.array(
     z.looseObject({
       id: z.string(),
-      path: z.url({ protocol: /^https$/ }),
+      path: photoPath,
       number: z.number().int(),
     }),
   ),
@@ -84,4 +91,5 @@ export const propertiesResponseSchema = z.object({
 });
 
 export type PropertyRecord = z.infer<typeof propertyRecordSchema>;
+export type PropertyRecordInput = z.input<typeof propertyRecordSchema>;
 export type PropertiesResponseInput = z.input<typeof propertiesResponseSchema>;

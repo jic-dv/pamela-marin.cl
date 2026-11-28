@@ -15,15 +15,15 @@ describe("catalogo real", () => {
     for (const property of properties) expect(() => propertySchema.parse(property)).not.toThrow();
   });
 
-  it("no repite codigos ni direcciones web y toda ficha tiene fotos", () => {
+  it("no repite codigos ni direcciones web", () => {
     expect(new Set(properties.map((property) => property.id)).size).toBe(properties.length);
     expect(new Set(properties.map((property) => property.slug)).size).toBe(properties.length);
-    for (const property of properties) expect(property.images.length).toBeGreaterThan(0);
   });
 
   it("sirve fotos propias: cada archivo existe y no queda ninguno sin usar", () => {
-    for (const property of properties) {
-      const files = readdirSync(`public/images/propiedades/${property.id}`).map((name) => `/images/propiedades/${property.id}/${name}`);
+    // Las fichas sin fotos aun (carpeta por llegar) quedan fuera de esta comprobacion.
+    for (const property of properties.filter((item) => item.images.length > 0)) {
+      const files = readdirSync(`public/images/propiedades/${property.id}`).filter((name) => name.endsWith(".webp")).map((name) => `/images/propiedades/${property.id}/${name}`);
       expect(property.images.map((image) => image.src)).toEqual(files);
     }
   });

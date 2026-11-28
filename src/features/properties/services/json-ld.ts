@@ -61,7 +61,7 @@ export function buildPropertyJsonLd(property: Property): JsonLd[] {
       datePosted: property.createdAt,
       dateModified: property.updatedAt,
       inLanguage: SITE.locale,
-      image: property.images.slice(0, 5).map((image) => image.src),
+      image: property.images.slice(0, 5).map((image) => absoluteUrl(image.src)),
       offers: {
         "@type": "Offer",
         price: property.price,

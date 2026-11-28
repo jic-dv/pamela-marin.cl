@@ -42,7 +42,9 @@ export const propertySchema = z.object({
     commonExpenses: z.number().nullable(),
   }),
   features: z.array(z.string()),
-  images: z.array(z.object({ id: z.string(), src: z.url() })),
+  attributes: z.array(z.object({ label: z.string(), value: z.string() })),
+  reference: z.string().nullable(),
+  images: z.array(z.object({ id: z.string(), src: z.string().min(1) })),
 });
 
 export type DescriptionBlock = z.infer<typeof descriptionBlockSchema>;

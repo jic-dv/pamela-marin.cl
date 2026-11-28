@@ -7,7 +7,7 @@ import type { IconName } from "@/shared/components/ui/Icon";
 
 export const HERO = {
   title: "Presencia inmobiliaria en",
-  highlight: "distintas zonas de Chile",
+  highlight: "Chiloé y el sur de Chile",
   intro: "Gestión inmobiliaria personalizada para la venta y arriendo de propiedades. Atención cercana y difusión profesional para cada propiedad.",
   cta: "Contáctanos",
   /** Paisaje de Chiloe detras del retrato. Unsplash (licencia libre): foto de Jaume Galofre. */
@@ -81,6 +81,40 @@ export const SERVICES: readonly { icon: IconName; title: string; text: string; c
     message: "quiero consultar por los servicios legales.",
   },
 ];
+
+/**
+ * Equipo tecnico: textos del afiche de la corredora (public/images/staff/staff.webp). En `title` y `services`,
+ * `key` marca las palabras que se destacan. La foto sale de `node scripts/make-staff-assets.mjs`.
+ */
+export const STAFF = {
+  label: "Staff",
+  title: [
+    { text: "Regularización", key: true },
+    { text: " y ", key: false },
+    { text: "gestión técnica", key: true },
+    { text: " con ", key: false },
+    { text: "arquitecta", key: false },
+    { text: " de ", key: false },
+    { text: "reconocida trayectoria", key: false },
+  ],
+  lead: "Regularización de propiedades en la",
+  place: "isla de Chiloé",
+  servicesLabel: "Qué regularizamos",
+  services: [
+    { name: "Casas", key: true },
+    { name: "Galpones", key: true },
+    { name: "Locales comerciales", key: true },
+    { name: "Subdivisiones urbanas", key: true },
+    { name: "Proyectos industriales", key: false },
+    { name: "Agua potable", key: false },
+    { name: "Alcantarillado", key: false },
+  ],
+  image: "/images/staff/regularizacion-casa.webp",
+  imageAlt: "Casa de tejuelas de madera con corredor, rodeada de vegetación junto al agua",
+  imageTitle: "Regularización de propiedades en Chiloé",
+  cta: "Consultar por regularización",
+  message: "quiero consultar por la regularización de una propiedad en Chiloé.",
+} as const;
 
 export const CONTACT = {
   label: "Contacto",

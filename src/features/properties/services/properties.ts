@@ -1,6 +1,6 @@
 import "server-only";
 import { cache as perRequest } from "react";
-import { propertiesMock } from "@/mocks/properties";
+import { catalog } from "@/data/properties";
 import { propertiesResponseSchema } from "@/features/properties/schemas/property-record";
 import type { Property } from "@/features/properties/schemas/property";
 import type { SearchFilters } from "@/features/properties/schemas/search-params";
@@ -12,12 +12,12 @@ import type { FilterOption, FilterOptions } from "@/features/properties/types";
 let cache: Property[] | undefined;
 
 /**
- * Unico punto de acceso a los datos. Hoy lee el mock; para pasar a una API propia se cambia esta funcion
- * (fetch + el mismo `propertiesResponseSchema`) y nada mas del sitio se entera.
+ * Unico punto de acceso a los datos. Hoy lee el catalogo local (en pruebas, el de ejemplo de `src/mocks`); para
+ * pasar a una API se cambia esta funcion (fetch + el mismo `propertiesResponseSchema`) y nada mas se entera.
  */
 async function loadAll(): Promise<Property[]> {
   cache ??= propertiesResponseSchema
-    .parse(propertiesMock)
+    .parse(catalog)
     .data.filter((record) => record.propertyStatus.name === "Activa")
     .map(toProperty);
   return cache;

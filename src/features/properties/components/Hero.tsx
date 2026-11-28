@@ -22,9 +22,9 @@ type HeroProps = {
  */
 export default function Hero({ options, total, filters }: HeroProps) {
   const stats = [
-    { value: total, label: "propiedades publicadas" },
-    { value: options.cities.length, label: "comunas con oferta" },
-    { value: options.types.length, label: "tipos de propiedad" },
+    { value: total, label: total === 1 ? "propiedad publicada" : "propiedades publicadas" },
+    { value: options.cities.length, label: options.cities.length === 1 ? "comuna con oferta" : "comunas con oferta" },
+    { value: options.types.length, label: options.types.length === 1 ? "tipo de propiedad" : "tipos de propiedad" },
   ];
 
   return (
@@ -36,7 +36,8 @@ export default function Hero({ options, total, filters }: HeroProps) {
           </h1>
           <p className="hx-rise mx-auto mt-5 max-w-xl text-lg [--hx-delay:120ms] lg:mx-0">{HERO.intro}</p>
 
-          <div className="hx-rise mt-8 flex flex-wrap justify-center gap-3 [--hx-delay:180ms] lg:justify-start">
+          {/* En el telefono cada boton ocupa todo el ancho, en su propia fila (decision del cliente). */}
+          <div className="hx-rise mt-8 flex flex-col gap-3 [--hx-delay:180ms] sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
             <AppLink
               href={whatsappUrl(`Hola ${SITE.agentFirstName}, vi tu sitio y quiero consultar por una propiedad.`)}
               title="Abrir una conversación de WhatsApp con la corredora, en una pestaña nueva"
@@ -49,7 +50,7 @@ export default function Hero({ options, total, filters }: HeroProps) {
             <AppLink
               href="/#propiedades"
               title="Ir al listado de propiedades publicadas"
-              className="group inline-flex min-h-14 items-center gap-2 rounded-full border border-white/30 px-7 font-semibold text-on-ink transition-colors duration-(--duration-enter) hover:border-gold hover:bg-white/10"
+              className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-white/30 px-7 font-semibold text-on-ink transition-colors duration-(--duration-enter) hover:border-gold hover:bg-white/10"
             >
               Ver propiedades
               <Icon name="arrow-right" className="hx-nudge-x size-4 text-gold" />

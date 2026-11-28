@@ -1,11 +1,11 @@
 import type { PropertiesResponseInput } from "@/features/properties/schemas/property-record";
 
 /**
- * Respuesta de ejemplo en el mismo formato `{ data, meta }` del origen de datos.
+ * Catalogo de ejemplo SOLO para pruebas: el sitio publica `src/data/properties`. Reemplaza a ese catalogo en Vitest y
+ * en los builds con `CATALOG=mock` (e2e). Mismo formato `{ data, meta }`.
  * Todas las propiedades, direcciones y textos son ficticios. Las fotos son de Unsplash (licencia libre,
  * uso comercial permitido) y no corresponden a los inmuebles descritos.
  * - `characteristics` es parcial: las claves omitidas toman su valor por defecto del schema.
- * Solo `features/properties/services` importa este archivo.
  */
 const img = (id: string, photo: string, number: number) => ({
   id,
@@ -21,7 +21,7 @@ const METROPOLITANA = { id: 16, name: "Metropolitana de Santiago" };
 const VALPARAISO = { id: 7, name: "Valparaíso" };
 const BIOBIO = { id: 10, name: "Biobío" };
 
-export const propertiesMock = {
+export const catalog = {
   data: [
     {
       id: "1201",
@@ -440,6 +440,8 @@ export const propertiesMock = {
     },
     {
       id: "1210",
+      reference: "EJ-1210",
+      attributes: [{ label: "Orientación", value: "Norte" }],
       propertyTitle: "Casa de dos pisos en barrio familiar de Puerto Montt",
       propertyDescription:
         "<p>Casa de dos pisos en un pasaje cerrado de Puerto Montt, con antejardín, patio trasero y vista parcial al seno de Reloncaví.</p><p>Primer piso con living, comedor, cocina y baño de visitas; segundo piso con tres dormitorios y dos baños.</p><ul><li>135 m² construidos en 320 m² de terreno</li><li>3 dormitorios y 3 baños</li><li>Calefacción central a pellet</li><li>Estacionamiento para 2 autos</li></ul>",

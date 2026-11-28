@@ -89,7 +89,7 @@ export default function ContactCard({ property, quote, pageUrl }: ContactCardPro
             <Icon name="document" className="size-4" />
             Código
           </span>
-          <span className="font-semibold">PM-{property.id}</span>
+          <span className="font-semibold">{property.reference ?? `PM-${property.id}`}</span>
         </p>
       </div>
     </aside>

@@ -1,0 +1,99 @@
+# Pamela Marín Propiedades
+
+Reglas completas del agente: @docs/prompt-maestro-frontend.md (plantilla v1.0, §1 a §21 y reglas de rendimiento/SEO/seguridad al final).
+
+## BLOQUE 0 - Configuración del proyecto
+
+```
+PROYECTO:              Pamela Marín Propiedades (marca y contacto reales; las propiedades del mock son de ejemplo)
+DOMINIO:               por definir
+TIPO:                  portal de propiedades de una corredora (landing + listado con filtros + ficha)
+PROBLEMA DE NEGOCIO:   mostrar propiedades con filtros claros y ubicación exacta en mapa, y llevar al contacto por WhatsApp
+AUDIENCIA:             personas que compran, venden o arriendan propiedades; la corredora opera desde Quinchao, Chiloé
+ESTADO:                sitio de la corredora, en preparacion para produccion
+
+SEO crítico:           sí
+Interactividad alta:   no (filtros por URL, slider, mapa bajo demanda, un formulario)
+Volumen de datos:      bajo (12 propiedades de ejemplo en el mock)
+Tiempo real:           no
+Autenticación:         no
+Multi-idioma:          no (es-CL)
+Equipo:                1
+Deadline duro:         no
+
+Locale principal:      es-CL
+Moneda y formato:      CLP sin decimales (UF con 2 decimales si aparece)
+Taxonomía territorial: región > comuna
+Identificadores:       ninguno
+Marco legal de datos:  Ley 21.719 (CL) vigente 01-12-2026
+
+Atributos de marca:    cercana, clara, luminosa, confiable
+Referencias visuales:  Luxora (estructura); portada propia con el retrato de la corredora
+Restricciones de marca:paleta dorado, negro y verde olivo #666F3D (token `--color-olive`, unica fuente de los verdes) sobre blanco y marfil; Manrope; logo dorado solo sobre fondo oscuro
+
+JS cliente por ruta:   landing < 120 KB, detalle < 150 KB (ver "Estado conocido")
+LCP / INP / CLS:       2.5s / 200ms / 0.1
+
+dev:        npm run dev
+build:      npm run build
+test:       npm test
+lint:       npm run lint
+typecheck:  npm run typecheck
+e2e:        npm run build && PW_CHANNEL=msedge npm run e2e   (Playwright arranca su propio servidor en :3100)
+```
+
+## Decisiones de este repo (prevalecen sobre la plantilla)
+
+- Portada (`Hero`): fondo negro -> verde bosque con borde inferior redondeado y filete dorado (`hx-hero`), buscador marfil montado sobre ese borde desde tablet, retrato sin fondo sobre una foto de Chiloe en arco, desenfocada (decision del cliente) y con filete dorado, que se apaga hacia abajo (`HERO.backdrop`, `hx-backdrop`, `hx-portrait`; Unsplash, conviene reemplazarla por una foto propia), sin tarjetas ni botones flotantes sobre el retrato (el cliente los quito; el unico acceso a WhatsApp de la portada es el boton dorado del texto); en movil el retrato va primero. Debajo: Destacadas (slider), listado, Nosotros, Mision y vision, Servicios, Contacto y footer. Seccion nueva = etiqueta `SectionLabel` + titulo.
+- Paleta en `globals.css`: `olive` #666F3D (de el salen `accent`, `link` y `focus`), `ink` (negro oliva), `forest` (olivo oscuro), `accent` (texto blanco), `gold` (texto negro encima o texto sobre oscuro), `gold-ink` (texto sobre claro), `deep` (crema). Header y footer son oscuros.
+- Glassmorphism con `hx-glass` y `hx-glass-strong` (globals.css), siempre con fallback blanco solido. Sobre vidrio el texto va en tinta oscura.
+- Header de altura 5.5rem, siempre oscuro (`hx-header`); el hero sube bajo el (`-mt-[5.5rem] pt-[5.5rem]`) y se funde. Dentro del header el foco es dorado.
+- Menu movil: panel de vidrio + velo (`MobileMenu`), items con icono y entrada escalonada, tarjeta de la corredora como `children` desde el servidor. Bloquea el scroll mientras esta abierto.
+- Operacion en el panel (Todas, Venta, Arriendo, Arriendo temporal; `op` en la URL): los conteos por tipo se calculan dentro de la operacion elegida y al cambiarla se limpia el precio (otra escala) y el tipo si no existe en ella.
+- Listado (decision del cliente): arriba `ListingToolbar` con lo basico (titulo "Busca tu Propiedad", total, buscador libre `q` con `utils/search-text.ts`, vista `grilla`/`lista`/`mapa`, operacion, tipo, zona y precio); debajo, columna `FilterSidebar` con lo avanzado (`dorm`, `banos`, `estac`, `m2c`, `m2t`, `car`) y a su lado los resultados con chips y orden (`ResultsHeader`).
+- Filtros en pantallas angostas: barra compacta (titulo y total en una linea, pildoras en filas deslizables con `ScrollRow`, zona y precio a dos columnas) y barra fija con filtros avanzados, orden (`SortMenu`) y vista (`ViewSwitch`); filtrar no mueve la pagina. La seccion del listado usa `Section compact`. La navegacion en pildora del header aparece desde `lg` (en tablet no cabia).
+- Filtros avanzados: cada opcion muestra cuantas propiedades deja y sin resultados no es enlace; usan `FilterLink keepScroll`. Bajo `lg` se abren en un panel inferior (`AdvancedFilters`, `<dialog>` `hx-sheet`) con boton fijo y "Ver N propiedades"; se dibujan en un solo lugar a la vez. Las caracteristicas filtrables salen de `utils/amenities.ts`. Las secciones se pliegan con `shared/components/ui/Collapsible` (excepcion pedida por el cliente a animar solo transform/opacity: se anima la fila de la grilla).
+- Tarjetas: fotos recorribles (`CardPhotos`: flechas al pasar el puntero, siempre en tactil, vecinas bajo demanda; `swipe={false}` dentro de un carrusel) y fecha de publicacion (`PublishedDate`, desde `createdAt`) en toda tarjeta, en el mapa y en la ficha. Cada diapositiva lleva `overflow-hidden` para que la foto ampliada no asome en la vecina. La foto va pegada a los bordes superior y laterales (decision del cliente), tambien en la tarjeta del mapa: `article` sin relleno ni borde, el borde lo dibuja el bloque de datos.
+- Mapa: pin con foto y precio; los cercanos se agrupan (`utils/map-groups.ts`) y al tocarlos el mapa se acerca; la tarjeta (`MapCard`, portal en el popup) se abre al tocar el pin. Los datos salen de `toMapMarker`. Los estilos del mapa van fuera de capas porque `leaflet.css` ganaria a las utilidades.
+- Next 16 repite el ancla al volver a la URL de carga: `ListingProvider` la normaliza.
+- Portada sin etiqueta sobre el h1 (decision del cliente).
+- Servicios y "Lo que te entregamos" sin numeracion (decision del cliente).
+- Tarjeta de contacto de la ficha (decision del cliente): precio sin fondo de color; WhatsApp a lo ancho y debajo "Llamar" y "Enviar correo" lado a lado. La fecha de publicacion va solo bajo el titulo y su cabecera no muestra el horario.
+- Textos: salen del sitio actual de la corredora y viven en `features/site/content.ts`; zonas (`SITE.coverage`), redes (`SITE.social`) y alianza con Rock Properties.
+- Precio: filtro en CLP o UF con minimo y maximo (`moneda`, `min`, `max` en la URL; reglas en `utils/price-range.ts`, sin Zod). Controles: `PriceField` (buscador) y `PriceDeckFilter` (panel del listado).
+- Barra superior (decisiones del cliente): sin foto de la corredora (se repetia demasiado) y sin globos al pasar el puntero; el boton Contacto lleva `title=""` y solo lleva al formulario. El logo tampoco se anima ni muestra globo: solo lleva al inicio.
+- Filtros: `SelectField` (combobox/listbox ARIA propio, se reubica arriba/derecha si no cabe, sin borde de foco al hacer clic). Es JS-only: sin JS el formulario no cambia valores.
+- Buscando: `ListingProvider` + `FilterLink` + `ResultsFrame`. Todo control de filtro, orden, vista o paginado debe ser `FilterLink` y vivir dentro del proveedor. El spinner reemplaza al icono (`iconSpinner` + `FilterIcon`) o al texto, nunca se suma al lado; se identifica el control por id, no por href.
+- Slider del hero sin autoplay ni pausa (sin pausa no se puede cumplir WCAG 2.2.2). No agregar autoplay.
+- Precios: la propiedad se muestra en su moneda y su equivalente en la otra (`buildPriceView`). UF desde `open.er-api.com` (CLF) con respaldo `mindicador.cl`, cache 1 h, solo servidor (`shared/lib/uf.ts`). La atribucion de la fuente va en los Terminos (el cliente la quito de la ficha; las condiciones de la API gratuita la piden donde se usan las cotizaciones).
+- Formulario de contacto con react-hook-form; reglas en `contact-validation.ts`. Se carga perezoso (`LazyContactForm`).
+- Botones: `olive` (verde olivo) para ir a la ficha desde tarjetas y slider (nunca dorado ahi), `primary` negro que pasa a verde, `gold` para la accion principal sobre oscuro, `accent` verde, `whatsapp`. En `hx-gold-text` usar `background-image` (el atajo `background` anula `background-clip`).
+- `SITE` en `shared/constants/site.ts` es la unica fuente de nombre, contactos, horario, direccion y perfil de ChilePropiedades. El contacto de WhatsApp se muestra con insignia de verificada (`VerifiedName`). El horario solo informa la hora de cierre: no inventar dias ni hora de apertura.
+- Las fotos de las propiedades son de Unsplash (`images.unsplash.com` en `remotePatterns`) y las propiedades son de ejemplo.
+- Logo: `public/images/logo/logo.png`. `node scripts/make-logo-assets.mjs` genera `logo-completo.webp` (footer), `logo-marca.webp/.png` (header y OG), favicon e iconos sobre negro. `BrandLogo` usa monograma + nombre en texto en el header.
+- Retrato: `public/images/pamela-marin/pamela-marin.webp` (sin fondo, portada). `node scripts/make-avatar.mjs` genera `pamela-marin-avatar.webp` (encuadre en el rostro). `/images/*` queda fuera del proxy y lleva una CSP propia sin scripts (next.config.ts).
+- Todo botón y enlace con forma de botón es `rounded-full`. Los contenedores (tarjetas, paneles) conservan radios grandes.
+- No mostrar coordenadas como texto en ninguna parte visible (sí en JSON-LD y en la URL de Google Maps).
+- La navegación marca la sección activa con scroll spy (`NavLinks`): pildora dorada.
+- En componentes cliente usar `cx` (clsx), nunca `cn` (arrastra tailwind-merge, ~10 KB gz).
+- Animación solo con CSS (la sección final de la plantilla prohíbe motion/GSAP). Aparición en cascada: contenedor con `data-reveal` y `RevealObserver` en el layout (oculta solo con JS y sin movimiento reducido; lo visible al cargar no se anima). Micro animaciones al pasar el puntero: `hx-wiggle`, `hx-nudge`, `hx-nudge-x`, `hx-hop` dentro de un `group`. Se anima solo transform/opacity.
+- Ficha: `layout.tsx` valida el slug antes de `loading.tsx` para conservar el 404 real. Orden: breadcrumb, encabezado, galeria (`PropertyGallery` -> `Gallery`: foto que llena el marco, miniaturas con flechas, visor `Lightbox` sobre `<dialog>` que muestra la foto completa con zoom), `ContactCard` (fija en escritorio), datos, descripcion, caracteristicas, mapa y carrusel de relacionadas (`rankRelated`, `CardCarousel`).
+- Selectores del hero: el panel redondeado recorta y la lista desplazable va dentro (`hx-options`); la opcion activa se mantiene visible desplazando solo la lista, nunca la pagina.
+- Decisiones del cliente en la ficha: sin boton "Volver", sin etiquetas sobre el titulo, sin boton "Como llegar" y datos principales en pildoras pequenas. Toda tarjeta lleva `OperationBadge` (Venta, Arriendo o Arriendo temporal), sin etiqueta "Destacada" (`highlighted` solo elige las del slider), y los arriendos muestran su periodo (`priceSuffix`). El dorado metalizado (`hx-metal`, `hx-metal-text`) es un degradado liso, sin tramas.
+- Formulario: nombre, telefono chileno (9 digitos) y mensaje, con temas en pildoras y sugerencias por tema (`MESSAGE_SUGGESTIONS`). Botones flotantes (`ContactDock`): subir (izquierda) y contacto rapido (derecha), este circular y sin texto visible en todas las paginas (decision del cliente); en la portada y la ficha aparece al bajar.
+- CSP: React envuelve en `<svg style="display:none">` los fragmentos que llegan tarde dentro de un SVG; `style-src` permite solo ese atributo por hash (`'unsafe-hashes'`), nunca `'unsafe-inline'`. El footer es sincrono (las zonas llegan del layout) por la misma razon.
+- CSP por nonce en `src/proxy.ts`: todas las rutas son dinámicas (`await connection()` en el layout). No usar `next/image` (agrega `style`); usar `shared/components/core/Media`.
+- Datos: solo `src/mocks/properties.ts`, y solo `features/properties/services` lo importa. Formato `{ data, meta }` validado con `propertyRecordSchema`. El modelo público (`propertySchema`) excluye datos de clientes.
+- La descripción HTML se parsea a bloques tipados (`parse-description.ts`). Nunca `dangerouslySetInnerHTML` salvo JSON-LD.
+- Mapa: Leaflet + OpenStreetMap/OpenTopoMap, visible sin clic: `LazyMap` lo carga al acercarse a la pantalla (decision del cliente; la politica de cookies y de privacidad lo declaran). En tactil el arrastre se activa al tocar. Si se agregan otros terceros, pedir consentimiento antes.
+- Contraste: `node scripts/contrast.mjs` debe seguir en verde al tocar tokens de `globals.css`.
+- Los textos legales (`features/legal/content.ts`) son borrador: `LEGAL_IS_DRAFT` debe pasar a `false` solo tras revisión de un abogado.
+
+## Estado conocido
+
+- JS inicial: home ~159 KB gzip y ficha ~151,2 KB (1,2 KB sobre el presupuesto: 0,4 por las flechas de fotos de las tarjetas relacionadas, que el cliente decidio mantener el 2026-11-28, y 0,8 por las paginas de error). Medido en navegadores modernos, sin polyfills. El runtime de React 19 + Next ya pesa ~130 KB, así que el presupuesto de 120 KB de la home no es alcanzable con este framework.
+- Las fotos de ejemplo no corresponden a los inmuebles descritos (son de Unsplash).
+- Catalogo en modo demo (decision del 2026-11-27): las propiedades son de ejemplo y conviven con el contacto real. El cliente quito del pie el aviso que lo decia: hoy ninguna pagina lo advierte, asi que no publicar el sitio abierto hasta cargar propiedades reales. Mientras sea asi, NO activar `ALLOW_INDEXING` (sin el, el sitio sale con noindex y robots lo bloquea).
+- Despliegue (Vercel): `SITE_URL` y `ALLOW_INDEXING=true` en el entorno Production antes del build (robots y sitemap se generan al compilar). Sin `SITE_URL` se usa `VERCEL_PROJECT_PRODUCTION_URL`; los previews nunca se indexan (`resolveEnv` en `shared/lib/env.ts`). `archive/` esta en `.gitignore`.
+- Preparacion para Vercel (2026-11-28): `engines.node` fijo en `24.x` (Vercel desactivo Node 20 el 1-10-2026; localmente se usa Node 20 y el build con 24 solo se ha probado, si acaso, en Vercel); region `gru1` en `vercel.json`; `app/error.tsx` y `app/global-error.tsx` para fallos de render; `resolveEnv` admite espacios y dominio sin https. El texto de privacidad nombra a Vercel y Sao Paulo: si cambian proveedor o region, actualizarlo.
+- Pendientes: reemplazar las propiedades de ejemplo antes de abrir el sitio al publico, dominio, RUT, domicilio legal y jurisdiccion en los textos legales (y `LEGAL_IS_DRAFT=false` tras revision de un abogado), validar con la corredora los textos de Sobre mi, mision, vision y servicios, plan de Vercel (Hobby es solo no comercial), proveedor de teselas si hay trafico real, `/raw/*.md`, Lighthouse y PageSpeed sobre produccion, CI y escaneo de secretos.

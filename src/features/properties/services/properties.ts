@@ -1,0 +1,78 @@
+import "server-only";
+import { cache as perRequest } from "react";
+import { propertiesMock } from "@/mocks/properties";
+import { propertiesResponseSchema } from "@/features/properties/schemas/property-record";
+import type { Property } from "@/features/properties/schemas/property";
+import type { SearchFilters } from "@/features/properties/schemas/search-params";
+import { filterProperties, paginate, sortProperties, type Page } from "@/features/properties/utils/filter-properties";
+import { rankRelated } from "@/features/properties/utils/related";
+import { toProperty } from "@/features/properties/utils/to-property";
+import type { FilterOption, FilterOptions } from "@/features/properties/types";
+
+let cache: Property[] | undefined;
+
+/**
+ * Unico punto de acceso a los datos. Hoy lee el mock; para pasar a una API propia se cambia esta funcion
+ * (fetch + el mismo `propertiesResponseSchema`) y nada mas del sitio se entera.
+ */
+async function loadAll(): Promise<Property[]> {
+  cache ??= propertiesResponseSchema
+    .parse(propertiesMock)
+    .data.filter((record) => record.propertyStatus.name === "Activa")
+    .map(toProperty);
+  return cache;
+}
+
+export async function getHighlightedProperties(limit = 6): Promise<Property[]> {
+  const all = await loadAll();
+  return sortProperties(
+    all.filter((item) => item.highlighted),
+    "recientes",
+  ).slice(0, limit);
+}
+
+export async function searchProperties(filters: SearchFilters, uf: number | null = null): Promise<Page<Property> & { all: Property[] }> {
+  const all = await loadAll();
+  const matches = sortProperties(filterProperties(all, filters, uf), filters.orden, uf);
+  return { ...paginate(matches, filters.pagina, filters.por), all: matches };
+}
+
+export async function getPropertyBySlug(slug: string): Promise<Property | null> {
+  const all = await loadAll();
+  return all.find((item) => item.slug === slug) ?? null;
+}
+
+// El slug llega de la URL: se valida el formato antes de buscarlo.
+const SLUG_FORMAT = /^[a-z0-9-]{1,100}$/;
+
+/** Propiedad desde el parametro de ruta. Memoizada por request: la usan el layout, la pagina y la metadata. */
+export const getPropertyFromParam = perRequest(async (slug: string): Promise<Property | null> => (SLUG_FORMAT.test(slug) ? getPropertyBySlug(slug) : null));
+
+/** Propiedades parecidas a la de la ficha (tipo, zona y precio), para el carrusel del final. */
+export async function getRelatedProperties(current: Property, uf: number | null = null, limit = 8): Promise<Property[]> {
+  return rankRelated(await loadAll(), current, limit, uf);
+}
+
+export async function getAllProperties(): Promise<Property[]> {
+  return loadAll();
+}
+
+function countBy(items: readonly Property[], pick: (item: Property) => { slug: string; label: string; group?: string }): FilterOption[] {
+  const map = new Map<string, FilterOption>();
+  for (const item of items) {
+    const { slug, label, group } = pick(item);
+    const current = map.get(slug);
+    if (current) current.count += 1;
+    else map.set(slug, { value: slug, label, count: 1, group });
+  }
+  return [...map.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "es"));
+}
+
+export async function getFilterOptions(): Promise<FilterOptions> {
+  const all = await loadAll();
+  return {
+    operations: countBy(all, (item) => item.operation),
+    types: countBy(all, (item) => item.type),
+    cities: countBy(all, (item) => ({ ...item.location.city, group: item.location.region })),
+  };
+}

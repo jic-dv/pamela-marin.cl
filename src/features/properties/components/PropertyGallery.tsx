@@ -1,0 +1,32 @@
+import { preload } from "react-dom";
+import Gallery, { type GalleryPhoto } from "@/features/properties/components/Gallery";
+import type { Property } from "@/features/properties/schemas/property";
+import Icon, { isIconName } from "@/shared/components/ui/Icon";
+import { imageData } from "@/shared/lib/image";
+
+const MAIN_SIZES = "(min-width: 1280px) 800px, (min-width: 1024px) 60vw, 100vw";
+
+/** Prepara en el servidor las tres medidas de cada foto (principal, miniatura y ampliada) y precarga la primera. */
+export default function PropertyGallery({ property }: { property: Property }) {
+  const photos: GalleryPhoto[] = property.images.map((image, position) => ({
+    id: image.id,
+    alt: `${property.type.label} en ${property.location.city.label}: foto ${position + 1} de ${property.images.length}`,
+    main: imageData(image.src, 1280, 800, MAIN_SIZES),
+    thumb: imageData(image.src, 240, 160, "120px"),
+    full: imageData(image.src, 1920, 1280, "100vw"),
+  }));
+
+  const first = photos[0];
+  if (!first) {
+    return (
+      <div className="grid aspect-16/10 place-items-center rounded-[2rem] bg-sunken text-muted">
+        <Icon name={isIconName(property.type.slug) ? property.type.slug : "casa"} className="size-16" />
+      </div>
+    );
+  }
+
+  // La primera foto es la imagen del LCP.
+  preload(first.main.src, { as: "image", imageSrcSet: first.main.srcSet, imageSizes: first.main.sizes, fetchPriority: "high" });
+
+  return <Gallery photos={photos} title={property.title} />;
+}

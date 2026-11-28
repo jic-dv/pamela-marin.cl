@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+playwright-report
+test-results
+.vercel
+
+# Marca anterior: logo y foto de una persona real. Nunca al repositorio.
+archive/
+
+# Configuracion local del agente
+.claude/settings.local.json

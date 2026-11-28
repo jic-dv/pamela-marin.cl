@@ -1,0 +1,737 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta de Pamela Marin: negro, verde olivo (#666F3D) y dorado sobre blanco y marfil. El sitio es siempre claro. */
+  --color-canvas: oklch(1 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-sunken: oklch(0.973 0.009 95);
+  --color-ink: #13150d;
+  --color-on-ink: oklch(1 0 0);
+  --color-on-ink-muted: oklch(0.83 0.02 100);
+  --color-muted: oklch(0.465 0.022 115);
+  --color-line: oklch(0.915 0.016 95);
+  --color-edge: oklch(0.6 0.025 110);
+  --color-link: #545b31;
+  --color-danger: oklch(0.5 0.18 27);
+  --color-focus: var(--color-olive);
+
+  /* Olivo de marca: relleno con texto blanco (acento). Su valor se define una sola vez, en --color-olive */
+  --color-accent: var(--color-olive);
+  --color-accent-hover: var(--color-olive-hover);
+  --color-accent-strong: var(--color-olive);
+  --color-on-accent: oklch(1 0 0);
+
+  /* Olivo oscuro: paneles y portada */
+  --color-forest: #3a4022;
+  --color-forest-deep: #242815;
+
+  /* Dorado: relleno con texto negro, texto sobre fondos oscuros y, en su tono ink, texto sobre claro */
+  --color-gold: oklch(0.815 0.115 85);
+  --color-gold-strong: oklch(0.74 0.12 80);
+  --color-gold-soft: oklch(0.92 0.065 90);
+  --color-gold-ink: oklch(0.49 0.09 72);
+
+  /* Verde olivo oficial de la marca */
+  --color-olive: #666f3d;
+  --color-olive-hover: #545b31;
+
+  /* Verde de WhatsApp (texto blanco encima) e insignia de cuenta verificada */
+  --color-whatsapp: oklch(0.52 0.13 150);
+  --color-whatsapp-hover: oklch(0.43 0.115 155);
+  --color-online: oklch(0.76 0.17 150);
+  --color-verified: oklch(0.66 0.17 250);
+
+  /* Superficie destacada: crema dorada muy clara */
+  --color-deep: oklch(0.955 0.03 92);
+  --color-deep-raised: oklch(0.92 0.055 90);
+  --color-on-deep: #13150d;
+  --color-on-deep-muted: oklch(0.43 0.03 115);
+
+  --text-display: clamp(2.25rem, 1.2rem + 3.2vw, 3.5rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(2rem, 1.4rem + 2vw, 3rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.03em;
+
+  --radius-card: 1.5rem;
+  --radius-panel: 2rem;
+  --radius-control: 1rem;
+
+  --shadow-soft: 0 1px 2px oklch(0.2 0.01 250 / 0.04), 0 10px 30px -14px oklch(0.25 0.03 250 / 0.16);
+  --shadow-raised: 0 2px 4px oklch(0.2 0.01 250 / 0.04), 0 28px 56px -28px oklch(0.25 0.04 250 / 0.28);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-enter: 240ms;
+  --duration-section: 480ms;
+}
+
+@theme inline {
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  /* El sitio es siempre claro, sin importar la preferencia del sistema. */
+  color-scheme: light;
+  /* Dorado metalizado liso: un degradado suave de sombra a luz, sin tramas. */
+  --hx-gold-sheen: linear-gradient(
+    115deg,
+    oklch(0.75 0.115 77) 0%,
+    oklch(0.85 0.115 86) 28%,
+    oklch(0.93 0.075 93) 48%,
+    oklch(0.84 0.118 85) 68%,
+    oklch(0.74 0.115 76) 100%
+  );
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  /* Pantallas grandes: la escala crece, el contenido no se estira. */
+  @media (min-width: 1920px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  @media (min-width: 2560px) {
+    html {
+      font-size: 137.5%;
+    }
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Contexto sobre fondos oscuros: texto blanco y foco dorado. */
+@utility on-dark {
+  --color-focus: oklch(0.815 0.115 85);
+  color: oklch(1 0 0);
+}
+
+/* Superficie tintada: texto oscuro. */
+@utility on-deep {
+  color: var(--color-on-deep);
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Portada: negro que pasa a verde olivo hasta un borde inferior redondeado con filete dorado. */
+@utility hx-hero {
+  background:
+    radial-gradient(60% 45% at 78% 28%, oklch(0.815 0.115 85 / 0.16), transparent 70%),
+    radial-gradient(75% 38% at 30% 100%, color-mix(in oklab, var(--color-olive) 55%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--color-ink) 0%, var(--color-forest-deep) 46%, var(--color-forest) 100%);
+  border-bottom: 2px solid color-mix(in oklab, var(--color-gold) 55%, transparent);
+}
+
+/* Foto de paisaje detras del retrato: se apaga hacia abajo y un velo oliva la integra a la portada. */
+@utility hx-backdrop {
+  mask-image: linear-gradient(180deg, black 0%, black 56%, transparent 96%);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 38%, color-mix(in oklab, var(--color-forest-deep) 55%, transparent) 100%);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-gold) 55%, transparent);
+    border-radius: inherit;
+  }
+}
+
+/* Sombra negra desde la base de una foto: varios pasos para que la transicion no se note. */
+@utility hx-shade {
+  background-image: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.82) 0%,
+    rgb(0 0 0 / 0.66) 14%,
+    rgb(0 0 0 / 0.44) 30%,
+    rgb(0 0 0 / 0.24) 46%,
+    rgb(0 0 0 / 0.09) 62%,
+    transparent 78%
+  );
+}
+
+/* El retrato se funde con el fondo por abajo. */
+@utility hx-portrait {
+  mask-image: linear-gradient(180deg, black 0%, black 74%, transparent 100%);
+}
+
+/* Superficie de oro metalizado (botones, insignias y bandas). El texto encima va en negro. */
+@utility hx-metal {
+  background-color: var(--color-gold);
+  background-image: var(--hx-gold-sheen);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 -1px 0 rgb(96 62 6 / 0.45),
+    0 6px 18px -8px rgb(96 62 6 / 0.55);
+}
+
+/* Texto dorado con brillo, para titulares sobre fondo oscuro. */
+@utility hx-metal-text {
+  /* background-image (no el atajo): el atajo repetido para otros espacios de color anularia background-clip. */
+  background-image: var(--hx-gold-sheen);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  /* Sombra bajo las letras: relieve y contraste sobre el verde. */
+  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.5));
+}
+
+@utility hx-skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-weight: 600;
+  &:focus {
+    top: 1rem;
+  }
+}
+
+@keyframes hx-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes hx-pop {
+  from {
+    opacity: 0;
+    translate: 0 var(--hx-pop-from, -6px);
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes hx-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@utility hx-rise {
+  animation: hx-rise var(--duration-section) var(--ease-standard) both;
+  animation-delay: var(--hx-delay, 0ms);
+}
+
+/* Aparicion de paneles flotantes (dropdowns, avisos): corta y desde su borde. */
+@utility hx-pop {
+  animation: hx-pop 160ms var(--ease-standard) both;
+}
+
+/* Velo del menu movil: solo opacidad. */
+@keyframes hx-scrim {
+  from {
+    opacity: 0;
+  }
+}
+@utility hx-fade {
+  animation: hx-scrim 200ms var(--ease-standard) both;
+}
+
+/* Panel inferior de filtros en pantallas angostas. Con el abierto, la pagina no se desplaza. */
+.hx-sheet {
+  width: min(100%, 44rem);
+  max-width: 100%;
+  max-height: 88dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2rem 2rem 0 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-raised);
+}
+.hx-sheet::backdrop {
+  background: rgb(19 21 13 / 0.55);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hx-sheet[open] {
+    animation: hx-sheet 260ms var(--ease-standard);
+  }
+}
+@keyframes hx-sheet {
+  from {
+    translate: 0 40%;
+    opacity: 0;
+  }
+}
+html:has(.hx-sheet[open]) {
+  overflow: hidden;
+}
+
+@utility hx-skeleton {
+  background: var(--color-sunken);
+  animation: hx-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-rise,
+  .hx-pop,
+  .hx-fade,
+  .hx-skeleton {
+    animation: none;
+  }
+}
+
+/*
+ * Aparicion en cascada: un contenedor con `data-reveal` muestra sus hijos directos uno tras otro cuando entra en
+ * pantalla. `RevealObserver` agrega `hx-js` al <html> y marca `data-revealed`. Sin JS, o con movimiento reducido,
+ * nada se oculta. Lo que ya esta en pantalla al cargar se marca "instant" y no se anima (no parpadea).
+ */
+@keyframes hx-reveal {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hx-js [data-reveal]:not([data-revealed]) > * {
+    opacity: 0;
+  }
+  /* `backwards`: al terminar no retiene `translate`, asi los hover que lo usan (hx-lift) siguen funcionando. */
+  [data-reveal][data-revealed="anim"] > * {
+    animation: hx-reveal 520ms var(--ease-standard) backwards;
+    animation-delay: calc(var(--hx-i, 0) * 75ms);
+  }
+}
+[data-reveal] > :nth-child(2) {
+  --hx-i: 1;
+}
+[data-reveal] > :nth-child(3) {
+  --hx-i: 2;
+}
+[data-reveal] > :nth-child(4) {
+  --hx-i: 3;
+}
+[data-reveal] > :nth-child(5) {
+  --hx-i: 4;
+}
+[data-reveal] > :nth-child(6) {
+  --hx-i: 5;
+}
+[data-reveal] > :nth-child(n + 7) {
+  --hx-i: 6;
+}
+
+/*
+ * Micro animaciones al pasar el puntero (o enfocar) sobre un `group`: el icono se balancea, la flecha empuja hacia
+ * su direccion. Solo transform/rotate/translate, una vez por interaccion, nunca en bucle.
+ */
+@keyframes hx-wiggle {
+  30% {
+    rotate: -12deg;
+  }
+  60% {
+    rotate: 8deg;
+  }
+}
+@keyframes hx-nudge {
+  50% {
+    translate: 3px -3px;
+  }
+}
+@keyframes hx-nudge-x {
+  50% {
+    translate: 4px 0;
+  }
+}
+@keyframes hx-hop {
+  40% {
+    translate: 0 -4px;
+    scale: 1.06;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.group:hover, .group:focus-visible) .hx-wiggle {
+    animation: hx-wiggle 620ms var(--ease-standard);
+  }
+  :is(.group:hover, .group:focus-visible) .hx-nudge {
+    animation: hx-nudge 520ms var(--ease-standard);
+  }
+  :is(.group:hover, .group:focus-visible) .hx-nudge-x {
+    animation: hx-nudge-x 520ms var(--ease-standard);
+  }
+  :is(.group:hover, .group:focus-visible) .hx-hop {
+    animation: hx-hop 480ms var(--ease-standard);
+  }
+}
+
+/* Barra de proporcion (cantidad por tipo) con <progress>: el ancho sale del valor, sin atributo style. */
+.hx-bar {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in oklab, currentColor 18%, transparent);
+  color: inherit;
+}
+.hx-bar::-webkit-progress-bar {
+  background: transparent;
+}
+.hx-bar::-webkit-progress-value {
+  background: currentColor;
+  border-radius: 999px;
+  transition: inline-size var(--duration-section) var(--ease-standard);
+}
+.hx-bar::-moz-progress-bar {
+  background: currentColor;
+  border-radius: 999px;
+}
+
+/* Brillo que cruza el boton al pasar el puntero o enfocarlo (solo translate, una vez). */
+@utility hx-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 40%;
+    z-index: -1;
+    background: linear-gradient(100deg, transparent, oklch(1 0 0 / 0.28), transparent);
+    translate: -140% 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover::after,
+    &:focus-visible::after {
+      translate: 360% 0;
+      transition: translate 750ms var(--ease-standard);
+    }
+  }
+}
+
+/* Desplazamiento del menu movil: barra fina dorada. */
+.hx-menu-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--color-gold) 55%, transparent) transparent;
+}
+.hx-menu-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.hx-menu-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-gold) 55%, transparent);
+}
+
+/* Lista de opciones de los selectores: barra fina, redondeada y dentro del panel. */
+.hx-options {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-edge) transparent;
+}
+.hx-options::-webkit-scrollbar {
+  width: 6px;
+}
+.hx-options::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--color-line);
+}
+.hx-options::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 6px;
+}
+
+/* Subrayado que crece desde la izquierda (enlaces del footer). */
+@utility hx-underline {
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 1px;
+  transition: background-size var(--duration-section) var(--ease-standard);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+@utility hx-lift {
+  transition:
+    translate var(--duration-enter) var(--ease-standard),
+    box-shadow var(--duration-enter) var(--ease-standard);
+  &:hover {
+    translate: 0 -3px;
+    box-shadow: var(--shadow-raised);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-lift:hover {
+    translate: none;
+  }
+}
+
+/*
+ * Glassmorphism: superficie translucida con desenfoque sobre el azul del hero o sobre fotos.
+ * El texto sobre vidrio es siempre tinta oscura. Sin backdrop-filter cae a blanco solido.
+ */
+@utility hx-glass {
+  background: color-mix(in oklab, oklch(1 0 0) 62%, transparent);
+  border: 1px solid color-mix(in oklab, oklch(1 0 0) 80%, transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow:
+    var(--shadow-soft),
+    inset 0 1px 0 color-mix(in oklab, oklch(1 0 0) 85%, transparent);
+  @supports not (backdrop-filter: blur(1px)) {
+    background: oklch(1 0 0);
+  }
+}
+@utility hx-glass-strong {
+  background: color-mix(in oklab, oklch(1 0 0) 90%, transparent);
+  border: 1px solid color-mix(in oklab, oklch(1 0 0) 85%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: var(--shadow-soft);
+  @supports not (backdrop-filter: blur(1px)) {
+    background: oklch(1 0 0);
+  }
+}
+
+/* Navegacion en pildora: hover suave y pagina o seccion activa en negro. */
+@utility hx-navlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding-inline: 1.125rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-on-ink);
+  transition:
+    background-color var(--duration-enter) var(--ease-standard),
+    color var(--duration-enter) var(--ease-standard);
+  &:hover {
+    background: color-mix(in oklab, oklch(1 0 0) 12%, transparent);
+    color: var(--color-gold-soft);
+  }
+  &[aria-current="true"] {
+    background-color: var(--color-gold);
+    background-image: var(--hx-gold-sheen);
+    color: var(--color-ink);
+  }
+}
+
+/* Slider: el desplazamiento nativo hace el trabajo, sin JS por cuadro. */
+.hx-track {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.hx-track::-webkit-scrollbar {
+  display: none;
+}
+.hx-track > li {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/*
+ * Mapa (Leaflet). Estas reglas van fuera de las capas de Tailwind y con mas especificidad que leaflet.css, que
+ * tambien esta fuera de capas y ganaria a las utilidades.
+ */
+.hx-pin {
+  background: none;
+  border: 0;
+}
+.hx-pin:focus-visible {
+  outline: none;
+}
+/* Pildora anclada por su punta inferior al punto del mapa: foto y precio. */
+.hx-pin-body {
+  position: absolute;
+  left: 0;
+  bottom: 7px;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 3px 0.7rem 3px 3px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: 700 0.8125rem/1.2 var(--font-sans);
+  white-space: nowrap;
+  box-shadow: 0 6px 16px -6px rgb(19 21 13 / 0.45);
+  transform-origin: bottom center;
+  transition:
+    scale var(--duration-enter) var(--ease-standard),
+    background-color var(--duration-enter) var(--ease-standard),
+    color var(--duration-enter) var(--ease-standard);
+}
+.hx-pin-body::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  translate: -50% 0;
+  rotate: 45deg;
+  background: inherit;
+  z-index: -1;
+}
+.hx-pin-body {
+  isolation: isolate;
+}
+.leaflet-container .leaflet-marker-pane img.hx-pin-thumb {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  object-fit: cover;
+  background: var(--color-sunken);
+  border: 2px solid var(--color-gold);
+}
+.hx-pin-stack {
+  display: inline-flex;
+}
+.leaflet-container .leaflet-marker-pane .hx-pin-stack img.hx-pin-thumb + img.hx-pin-thumb {
+  margin-left: -1.35rem;
+}
+.hx-pin-group {
+  border-color: var(--color-accent);
+}
+.hx-pin:hover .hx-pin-body,
+.hx-pin:focus-visible .hx-pin-body,
+.hx-pin-open .hx-pin-body {
+  scale: 1.08;
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-on-ink);
+}
+.hx-pin:focus-visible .hx-pin-body {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-pin-body {
+    transition: none;
+  }
+}
+/* Selector doblado: leaflet.css se carga despues y fija su propia tipografia. */
+.leaflet-container.leaflet-container {
+  font-family: var(--font-sans);
+}
+/* Con una tarjeta abierta el selector de capas se oculta para no taparla. */
+.leaflet-container:has(.hx-popup) .leaflet-control-layers {
+  visibility: hidden;
+}
+/* Tarjeta de la propiedad dentro de la ventana de Leaflet. */
+.hx-popup.leaflet-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-raised);
+}
+.hx-popup.leaflet-popup .leaflet-popup-content {
+  width: 15.5rem !important;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.leaflet-container .hx-popup.leaflet-popup a.leaflet-popup-close-button {
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 1.25rem;
+  box-shadow: var(--shadow-soft);
+}
+.leaflet-container .hx-popup.leaflet-popup a.hx-mapcard-link {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--color-olive);
+  color: oklch(1 0 0);
+}
+.leaflet-container .hx-popup.leaflet-popup a.hx-mapcard-link:hover {
+  background: var(--color-olive-hover);
+}
+
+/*
+ * Header oscuro permanente: en la portada se funde con el negro del hero y al bajar queda como vidrio oscuro con un
+ * filo dorado. El logo dorado y la navegacion se leen en todas las paginas.
+ */
+@utility hx-header {
+  isolation: isolate;
+  --color-focus: var(--color-gold);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in oklab, var(--color-ink) 92%, transparent);
+    border-bottom: 1px solid color-mix(in oklab, var(--color-gold) 22%, transparent);
+    backdrop-filter: blur(14px) saturate(1.2);
+    @supports not (backdrop-filter: blur(1px)) {
+      background: var(--color-ink);
+    }
+  }
+}

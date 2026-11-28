@@ -38,7 +38,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="es-CL" className={manrope.variable}>
       <body id="top">
-        <a href="#contenido" className="hx-skip">
+        <a href="#contenido" title="Ir directo al contenido principal de la página" className="hx-skip">
           Saltar al contenido
         </a>
         <Header />

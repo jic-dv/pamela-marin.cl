@@ -108,6 +108,7 @@ export default function Gallery({ photos, title }: { photos: GalleryPhoto[]; tit
                   <img
                     {...photo.main}
                     alt={photo.alt}
+                    title="Ver esta foto en grande"
                     loading={position === 0 ? "eager" : "lazy"}
                     fetchPriority={position === 0 ? "high" : "auto"}
                     decoding="async"
@@ -167,7 +168,7 @@ export default function Gallery({ photos, title }: { photos: GalleryPhoto[]; tit
                       active ? "ring-3 ring-accent" : "opacity-65 hover:opacity-100",
                     )}
                   >
-                    <img {...photo.thumb} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+                    <img {...photo.thumb} alt={`Miniatura de la foto ${position + 1}`} title={`Poner la foto ${position + 1} como imagen principal`} loading="lazy" decoding="async" className="size-full object-cover" />
                   </button>
                 </li>
               );

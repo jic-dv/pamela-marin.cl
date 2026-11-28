@@ -138,6 +138,49 @@ test.describe("detalle de propiedad", () => {
   });
 });
 
+test.describe("etiquetas de enlaces, imagenes y redes", () => {
+  const paths = ["/", `/propiedades/${SLUG}`, "/privacidad", "/terminos", "/cookies"];
+
+  test("todo enlace lleva title y toda imagen lleva alt y title", async ({ page }) => {
+    for (const path of paths) {
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      // El mapa y el formulario cargan al acercarse: se recorre la pagina antes de revisar.
+      for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 600) {
+        await page.mouse.wheel(0, 600);
+        await page.waitForTimeout(60);
+      }
+      await page.waitForLoadState("networkidle");
+      const missing = await page.evaluate(() => [
+        ...[...document.querySelectorAll("a[href]")].filter((a) => !a.getAttribute("title")?.trim()).map((a) => `a ${a.getAttribute("href")}`),
+        // Las teselas del mapa las crea Leaflet y son trozos decorativos de un mismo plano.
+        ...[...document.querySelectorAll("img:not(.leaflet-tile)")]
+          .filter((img) => !img.getAttribute("alt")?.trim() || !img.getAttribute("title")?.trim())
+          .map((img) => `img ${img.getAttribute("src")}`),
+      ]);
+      expect(missing, path).toEqual([]);
+    }
+  });
+
+  test("cada pagina tiene su imagen social, igual en Open Graph y Twitter", async ({ page, request }) => {
+    const images: string[] = [];
+    for (const path of paths) {
+      await page.goto(path);
+      const meta = (selector: string) => page.locator(selector).getAttribute("content");
+      const og = (await meta('meta[property="og:image"]')) ?? "";
+      expect(await meta('meta[name="twitter:image"]'), path).toBe(og);
+      expect(await meta('meta[property="og:image:alt"]'), path).toBeTruthy();
+      const response = await request.get(og);
+      expect(response.status(), path).toBe(200);
+      expect(response.headers()["content-type"], path).toBe(await meta('meta[property="og:image:type"]'));
+      // WhatsApp no muestra la vista previa de imagenes pesadas.
+      expect((await response.body()).length, path).toBeLessThan(600_000);
+      images.push(new URL(og).pathname);
+    }
+    expect(new Set(images).size).toBe(paths.length);
+  });
+});
+
 test.describe("rutas de soporte", () => {
   test("legales, sitemap, robots y llms.txt", async ({ request }) => {
     for (const path of ["/privacidad", "/terminos", "/cookies"]) expect((await request.get(path)).status()).toBe(200);

@@ -12,6 +12,8 @@ export const HERO = {
   cta: "Contáctanos",
   /** Paisaje de Chiloe detras del retrato. Unsplash (licencia libre): foto de Jaume Galofre. */
   backdrop: "https://images.unsplash.com/photo-1582043826340-cc181d7aeb48?auto=format&fit=crop&w=1200&h=1400&q=80",
+  backdropAlt: "Acantilados verdes junto al mar en Chiloé",
+  backdropTitle: "Paisaje costero del sur de Chile",
 } as const;
 
 export const FEATURED = {

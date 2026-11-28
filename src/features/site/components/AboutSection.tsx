@@ -27,7 +27,7 @@ export default async function AboutSection() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <span className="flex items-center gap-3 rounded-full bg-surface py-2 pr-6 pl-2 shadow-soft">
                 <span className="relative size-14 shrink-0">
-                  <Media src={SITE.avatar} alt={SITE.avatarAlt} width={112} height={112} sizes="56px" className="size-full rounded-full object-cover" />
+                  <Media src={SITE.avatar} alt={SITE.avatarAlt} title={SITE.avatarTitle} width={112} height={112} sizes="56px" className="size-full rounded-full object-cover" />
                   <span aria-hidden="true" className="absolute right-0 bottom-0 size-3.5 rounded-full border-2 border-surface bg-online" />
                 </span>
                 <span>
@@ -56,6 +56,7 @@ export default async function AboutSection() {
                   <Media
                     src={image.src}
                     alt={`${property.type.label} en ${property.location.city.label}: foto de ejemplo`}
+                    title={property.title}
                     width={640}
                     height={640}
                     sizes="(min-width: 1024px) 340px, 50vw"

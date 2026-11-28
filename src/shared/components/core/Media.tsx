@@ -5,8 +5,8 @@ type MediaProps = {
   src: string;
   /** Obligatorio. Usar "" solo en imagenes puramente decorativas. */
   alt: string;
-  /** Texto del tooltip. Debe aportar algo distinto de `alt`. */
-  title?: string;
+  /** Obligatorio. Texto del tooltip: debe aportar algo distinto de `alt`. */
+  title: string;
   width: number;
   height: number;
   sizes: string;

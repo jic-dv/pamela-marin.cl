@@ -40,6 +40,7 @@ export const SITE = {
   /** Retrato sin fondo para la portada. */
   portrait: "/images/pamela-marin/pamela-marin.webp",
   avatarAlt: "Pamela Marín, corredora de propiedades",
+  avatarTitle: "Atención directa con la corredora",
 } as const;
 
 export const NAV_LINKS: readonly {

@@ -8,7 +8,7 @@ import type { ImageData } from "@/shared/lib/image";
 
 type CardPhotosProps = {
   photos: ImageData[];
-  /** Tipo y comuna, para el texto alternativo de cada foto. */
+  /** Tipo y comuna, para el texto alternativo de cada foto (su `title` es el de la propiedad). */
   label: string;
   title: string;
   href: string;
@@ -73,6 +73,7 @@ export default function CardPhotos({ photos, label, title, href, swipe = true }:
                 width={photo.width}
                 height={photo.height}
                 alt={position === 0 ? `${label}: foto principal` : `${label}: foto ${position + 1} de ${count}`}
+                title={title}
                 loading={position === 0 ? "lazy" : "eager"}
                 decoding="async"
                 className="size-full object-cover transition-transform duration-700 ease-(--ease-standard) group-hover:scale-[1.06]"

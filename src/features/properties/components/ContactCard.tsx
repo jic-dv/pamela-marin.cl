@@ -37,7 +37,7 @@ export default function ContactCard({ property, quote, pageUrl }: ContactCardPro
         <span aria-hidden="true" data-decorative className="absolute -bottom-14 left-24 -z-10 size-28 rounded-full bg-gold/10" />
         <div className="flex items-center gap-4">
           <span className="relative size-20 shrink-0">
-            <Media src={SITE.avatar} alt={SITE.avatarAlt} width={160} height={160} sizes="80px" priority className="size-full rounded-full bg-surface object-cover shadow-raised ring-4 ring-gold/70" />
+            <Media src={SITE.avatar} alt={SITE.avatarAlt} title={SITE.avatarTitle} width={160} height={160} sizes="80px" priority className="size-full rounded-full bg-surface object-cover shadow-raised ring-4 ring-gold/70" />
             <span aria-hidden="true" className="absolute right-0.5 bottom-0.5 size-5 rounded-full border-[3px] border-forest bg-online" />
           </span>
           <p className="min-w-0">

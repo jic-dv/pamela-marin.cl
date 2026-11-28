@@ -21,6 +21,7 @@ export default function MapCard({ marker, linked }: { marker: MapMarker; linked:
             width={marker.image.width}
             height={marker.image.height}
             alt={`Foto principal: ${marker.title}`}
+            title={`${marker.type} en ${marker.place}`}
             decoding="async"
             className="size-full object-cover"
           />

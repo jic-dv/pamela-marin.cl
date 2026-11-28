@@ -69,12 +69,13 @@ export default function Hero({ options, total, filters }: HeroProps) {
         <div className="relative order-1 mx-auto w-full max-w-[21rem] pt-4 sm:max-w-[27rem] lg:order-2 lg:max-w-[34.5rem] lg:self-start lg:pt-5">
           {/* Paisaje de Chiloe en arco, desenfocado para que ella destaque (la escala evita bordes blandos); se funde abajo. */}
           <div aria-hidden="true" data-decorative data-backdrop className="hx-backdrop absolute inset-x-[5%] top-[8%] bottom-0 overflow-hidden rounded-t-full lg:top-[7%]">
-            <Media src={HERO.backdrop} alt="" width={600} height={700} sizes="(min-width: 1024px) 500px, (min-width: 640px) 390px, 306px" priority className="size-full scale-105 object-cover blur-[3px]" />
+            <Media src={HERO.backdrop} alt={HERO.backdropAlt} title={HERO.backdropTitle} width={600} height={700} sizes="(min-width: 1024px) 500px, (min-width: 640px) 390px, 306px" priority className="size-full scale-105 object-cover blur-[3px]" />
           </div>
           <span aria-hidden="true" data-decorative className="absolute inset-x-[1%] top-[3%] bottom-[18%] rounded-t-full border border-b-0 border-gold/45" />
           <Media
             src={SITE.portrait}
             alt={SITE.avatarAlt}
+            title={SITE.avatarTitle}
             width={615}
             height={639}
             sizes="(min-width: 1024px) 552px, (min-width: 640px) 432px, 336px"

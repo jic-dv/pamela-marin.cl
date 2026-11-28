@@ -212,15 +212,11 @@ test.describe("home", () => {
     await expect(page.locator("header img").filter({ visible: true })).toHaveCount(1);
     test.skip(testInfo.project.name === "mobile", "El boton del header es de pantallas anchas");
     const contact = page.locator("header").getByRole("link", { name: "Contacto" }).last();
-    // El logo no se anima ni muestra globo: solo lleva al inicio.
+    // El logo no se anima: solo lleva al inicio.
     const logo = page.locator("header").getByRole("link", { name: "Pamela Marín Propiedades, inicio" });
-    await expect(logo).toHaveAttribute("title", "");
     await logo.hover();
     await expect(logo.locator("img")).toHaveCSS("scale", "none");
     await expect(logo.locator("img")).toHaveCSS("transition-duration", "0s");
-    await contact.hover();
-    await expect(contact).toHaveAttribute("title", "");
-    await expect(page.getByRole("tooltip")).toHaveCount(0);
     await contact.click();
     await expect(page).toHaveURL(/#contacto$/);
     await expect(page.locator("#contacto")).toBeInViewport();

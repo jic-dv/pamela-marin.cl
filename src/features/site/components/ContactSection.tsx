@@ -41,7 +41,7 @@ export default function ContactSection() {
 
               <div className="mt-8 flex items-center gap-4">
                 <span className="relative size-16 shrink-0">
-                  <Media src={SITE.avatar} alt={SITE.avatarAlt} width={128} height={128} sizes="64px" className="size-full rounded-full bg-surface object-cover ring-4 ring-gold/60" />
+                  <Media src={SITE.avatar} alt={SITE.avatarAlt} title={SITE.avatarTitle} width={128} height={128} sizes="64px" className="size-full rounded-full bg-surface object-cover ring-4 ring-gold/60" />
                   <span aria-hidden="true" className="absolute right-0.5 bottom-0.5 size-4 rounded-full border-2 border-forest bg-online" />
                 </span>
                 <p>

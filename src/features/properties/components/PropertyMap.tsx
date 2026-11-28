@@ -14,8 +14,8 @@ type PropertyMapProps = {
   className?: string;
 };
 
-const OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap</a>';
-const TOPO_ATTRIBUTION = `${OSM_ATTRIBUTION}, <a href="https://opentopomap.org" rel="noopener noreferrer">OpenTopoMap</a> (CC-BY-SA)`;
+const OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" title="Licencia y autores de los datos del mapa" rel="noopener noreferrer">OpenStreetMap</a>';
+const TOPO_ATTRIBUTION = `${OSM_ATTRIBUTION}, <a href="https://opentopomap.org" title="Sitio de la capa de relieve" rel="noopener noreferrer">OpenTopoMap</a> (CC-BY-SA)`;
 
 /** Tamaño en pantalla de un pin: dos propiedades mas cercanas que esto se agrupan. */
 const PIN_SPACE = { x: 112, y: 52 };
@@ -30,7 +30,8 @@ function element(tag: "span" | "img", className: string, text?: string): HTMLEle
 
 function thumbnail(marker: MapMarker): HTMLElement {
   const image = element("img", "hx-pin-thumb") as HTMLImageElement;
-  image.alt = "";
+  image.alt = marker.title;
+  image.title = `${marker.type} en ${marker.place}`;
   if (marker.thumb) {
     if (marker.thumb.srcSet) image.srcset = marker.thumb.srcSet;
     if (marker.thumb.sizes) image.sizes = marker.thumb.sizes;
@@ -42,7 +43,8 @@ function thumbnail(marker: MapMarker): HTMLElement {
 /** Pin de una propiedad: foto redonda y precio corto. */
 function propertyIcon(marker: MapMarker): L.DivIcon {
   const pin = element("span", "hx-pin-body");
-  pin.append(thumbnail(marker), element("span", "sr-only", `${marker.title}, `), element("span", "hx-pin-price", marker.priceLabel));
+  // El alt de la foto nombra el pin.
+  pin.append(thumbnail(marker), element("span", "hx-pin-price", marker.priceLabel));
   return L.divIcon({ className: "hx-pin", html: pin, iconSize: [0, 0], popupAnchor: [0, -48] });
 }
 

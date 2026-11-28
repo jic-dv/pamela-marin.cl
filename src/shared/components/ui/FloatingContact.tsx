@@ -87,7 +87,8 @@ export default function FloatingContact({ avatar, children }: FloatingContactPro
         className="group pointer-events-auto grid place-items-center rounded-full border border-gold/50 bg-ink p-1 text-on-ink shadow-raised transition-transform duration-(--duration-enter) ease-(--ease-standard) hover:-translate-y-0.5"
       >
         <span className="relative size-11 shrink-0">
-          <span className="block size-full overflow-hidden rounded-full bg-surface ring-2 ring-gold/60">{avatar}</span>
+          {/* Oculta a lectores de pantalla: el nombre del boton es "¿Conversamos?", no el texto de la foto. */}
+          <span aria-hidden="true" className="block size-full overflow-hidden rounded-full bg-surface ring-2 ring-gold/60">{avatar}</span>
           {/* Con el panel abierto el rostro muestra la cruz para cerrar. */}
           <span aria-hidden="true" className={cx("absolute inset-0 grid place-items-center rounded-full bg-ink/75 text-gold transition-opacity duration-(--duration-enter)", open ? "opacity-100" : "opacity-0")}>
             <Icon name="close" className="size-5" />

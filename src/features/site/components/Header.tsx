@@ -18,8 +18,8 @@ export default function Header() {
   return (
     <header className="hx-header sticky top-0 z-50 pt-2">
       <div className="container-page relative flex h-20 items-center justify-between gap-3">
-        {/* Sin animacion ni globo al pasar el puntero (decision del cliente): solo lleva al inicio. */}
-        <AppLink href="/" title="" className="flex shrink-0 items-center rounded-2xl">
+        {/* Sin animacion al pasar el puntero (decision del cliente): solo lleva al inicio. */}
+        <AppLink href="/" title="Volver a la portada del sitio" className="flex shrink-0 items-center rounded-2xl">
           <BrandLogo />
           <span className="sr-only">{SITE.name}, inicio</span>
         </AppLink>
@@ -29,8 +29,8 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* Sin foto ni globo al pasar el puntero (decision del cliente): title vacio y solo lleva al formulario. */}
-          <AppLink href="/#contacto" title="" className={buttonVariants({ variant: "gold", size: "lg", className: "group hx-shine min-h-12 max-sm:hidden" })}>
+          {/* Sin foto (decision del cliente): solo lleva al formulario. */}
+          <AppLink href="/#contacto" title="Ir al formulario y los datos de contacto" className={buttonVariants({ variant: "gold", size: "lg", className: "group hx-shine min-h-12 max-sm:hidden" })}>
             <Icon name="chat" className="hx-wiggle size-5" />
             Contacto
           </AppLink>
@@ -39,7 +39,7 @@ export default function Header() {
             <div className="hx-rise rounded-[1.75rem] border border-gold/30 bg-ink/60 p-4 [--hx-delay:250ms]">
               <div className="flex items-center gap-3">
                 <span className="relative size-14 shrink-0">
-                  <Media src={SITE.avatar} alt={SITE.avatarAlt} width={112} height={112} sizes="56px" className="size-full rounded-full bg-surface object-cover ring-2 ring-gold/60" />
+                  <Media src={SITE.avatar} alt={SITE.avatarAlt} title={SITE.avatarTitle} width={112} height={112} sizes="56px" className="size-full rounded-full bg-surface object-cover ring-2 ring-gold/60" />
                   <span aria-hidden="true" className="absolute right-0 bottom-0 size-3.5 rounded-full border-2 border-ink bg-online" />
                 </span>
                 <p className="min-w-0">

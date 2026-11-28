@@ -120,7 +120,7 @@ export default function Lightbox({ photos, start, title, onClose }: LightboxProp
           className={cx("size-full select-none", zoom ? "cursor-zoom-out touch-auto overflow-auto" : "cursor-zoom-in touch-none overflow-hidden")}
         >
           <ImageLoader key={photo.id} className={cx("hx-pop", zoom ? "w-[240%] sm:w-[180%]" : "size-full")}>
-            <img {...photo.full} alt={photo.alt} draggable={false} decoding="async" className={cx("relative", zoom ? "h-auto w-full max-w-none" : "size-full object-contain")} />
+            <img {...photo.full} alt={photo.alt} title={`Pulsa para acercar o alejar: ${title}`} draggable={false} decoding="async" className={cx("relative", zoom ? "h-auto w-full max-w-none" : "size-full object-contain")} />
           </ImageLoader>
         </div>
 
@@ -147,14 +147,14 @@ export default function Lightbox({ photos, start, title, onClose }: LightboxProp
               title={`Saltar a la foto ${position + 1}`}
               className={cx("block h-14 w-20 overflow-hidden rounded-xl transition-opacity sm:h-16 sm:w-24", position === index ? "ring-3 ring-white" : "opacity-45 hover:opacity-100")}
             >
-              <img {...item.thumb} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+              <img {...item.thumb} alt={`Miniatura de la foto ${position + 1}`} title={`Saltar a la foto ${position + 1}`} loading="lazy" decoding="async" className="size-full object-cover" />
             </button>
           </li>
         ))}
       </ul>
 
       {/* Precarga de las fotos vecinas. */}
-      <div hidden>{neighbours.map((item) => (item ? <img key={item.id} {...item.full} alt="" /> : null))}</div>
+      <div hidden>{neighbours.map((item) => (item ? <img key={item.id} {...item.full} alt={item.alt} title={title} /> : null))}</div>
     </dialog>,
     document.body,
   );

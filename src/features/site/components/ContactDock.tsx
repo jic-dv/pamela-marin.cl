@@ -24,10 +24,10 @@ export default function ContactDock() {
   return (
     <>
       <ScrollTopButton />
-      <FloatingContact avatar={<Media src={SITE.avatar} alt="" width={96} height={96} sizes="48px" className="size-full object-cover" />}>
+      <FloatingContact avatar={<Media src={SITE.avatar} alt={SITE.avatarAlt} title="Abrir las opciones de contacto" width={96} height={96} sizes="48px" className="size-full object-cover" />}>
         <div className="flex items-center gap-3 rounded-[1.25rem] bg-sunken p-3">
           <span className="relative size-11 shrink-0">
-            <Media src={SITE.avatar} alt={SITE.avatarAlt} width={88} height={88} sizes="44px" className="size-full rounded-full object-cover" />
+            <Media src={SITE.avatar} alt={SITE.avatarAlt} title={SITE.avatarTitle} width={88} height={88} sizes="44px" className="size-full rounded-full object-cover" />
             <span aria-hidden="true" className="absolute right-0 bottom-0 size-3 rounded-full border-2 border-sunken bg-online" />
           </span>
           <p className="min-w-0">

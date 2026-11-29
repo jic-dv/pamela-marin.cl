@@ -28,7 +28,10 @@ export function buildPropertyDescription(property: Property): string {
   const zone = isInChiloe(property) ? "Chiloé" : property.location.region;
   const area = property.facts.landM2 ? `${formatArea(property.facts.landM2)}, ` : "";
   const price = [formatPrice(property.price, property.currency), priceSuffix(property.operation.slug)].filter(Boolean).join(" ");
-  const lead = `${property.type.label} en ${property.operation.label.toLowerCase()} en ${property.location.city.label}, ${zone}: ${area}${price}.`;
+  // Sin repetir cuando la comuna y la region se llaman igual ("Antofagasta, Antofagasta").
+  const city = property.location.city.label;
+  const place = zone === city ? city : `${city}, ${zone}`;
+  const lead = `${property.type.label} en ${property.operation.label.toLowerCase()} en ${place}: ${area}${price}.`;
   const room = 157 - lead.length - 1;
   const tail = property.summary.length > room ? `${property.summary.slice(0, room - 3).replace(/\s+\S*$/, "")}...` : property.summary;
   return `${lead} ${tail}`.trim();

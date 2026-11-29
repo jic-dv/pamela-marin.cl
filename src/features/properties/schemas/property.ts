@@ -44,6 +44,7 @@ export const propertySchema = z.object({
   features: z.array(z.string()),
   attributes: z.array(z.object({ label: z.string(), value: z.string() })),
   reference: z.string().nullable(),
+  duplicateOf: z.string().optional(),
   images: z.array(z.object({ id: z.string(), src: z.string().min(1) })),
 });
 

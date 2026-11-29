@@ -10,9 +10,11 @@ import PublishedDate from "@/features/properties/components/PublishedDate";
 import PropertyGallery from "@/features/properties/components/PropertyGallery";
 import ShareButton from "@/features/properties/components/ShareButton";
 import { buildPropertyJsonLd } from "@/features/properties/services/json-ld";
-import { getPropertyFromParam, getRelatedProperties } from "@/features/properties/services/properties";
+import { getCanonicalPath, getPropertyFromParam, getRelatedProperties } from "@/features/properties/services/properties";
 import { getFactItems } from "@/features/properties/utils/facts";
+import { placeLabel } from "@/features/properties/utils/geo";
 import { toMapMarker } from "@/features/properties/utils/map-marker";
+import { SITE } from "@/shared/constants/site";
 import { buildPropertyDescription, buildPropertyTitle } from "@/features/properties/utils/seo";
 import AppLink from "@/shared/components/core/AppLink";
 import { buttonVariants } from "@/shared/components/core/Button";
@@ -31,7 +33,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildMetadata({
     title: buildPropertyTitle(property),
     description: buildPropertyDescription(property),
-    path: `/propiedades/${property.slug}`,
+    path: await getCanonicalPath(property),
+    keywords: [`${property.type.label} en ${property.location.city.label}`, `${property.type.label} en venta en ${placeLabel(property)}`, SITE.name],
   });
 }
 

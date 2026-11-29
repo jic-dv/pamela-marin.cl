@@ -1,6 +1,7 @@
 import { preload } from "react-dom";
 import Gallery, { type GalleryPhoto } from "@/features/properties/components/Gallery";
 import type { Property } from "@/features/properties/schemas/property";
+import { placeLabel } from "@/features/properties/utils/geo";
 import Icon, { isIconName } from "@/shared/components/ui/Icon";
 import { imageData } from "@/shared/lib/image";
 
@@ -10,7 +11,7 @@ const MAIN_SIZES = "(min-width: 1280px) 800px, (min-width: 1024px) 60vw, 100vw";
 export default function PropertyGallery({ property }: { property: Property }) {
   const photos: GalleryPhoto[] = property.images.map((image, position) => ({
     id: image.id,
-    alt: `${property.type.label} en ${property.location.city.label}: foto ${position + 1} de ${property.images.length}`,
+    alt: `${property.type.label} en venta en ${placeLabel(property)}: foto ${position + 1} de ${property.images.length}`,
     main: imageData(image.src, 1280, 800, MAIN_SIZES),
     thumb: imageData(image.src, 240, 160, "120px"),
     full: imageData(image.src, 1920, 1280, "100vw"),

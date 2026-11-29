@@ -1,6 +1,7 @@
 import OperationBadge from "@/features/properties/components/OperationBadge";
 import PublishedDate from "@/features/properties/components/PublishedDate";
 import type { Property } from "@/features/properties/schemas/property";
+import { placeLabel } from "@/features/properties/utils/geo";
 import { priceSuffix } from "@/features/properties/utils/operation";
 import { FEATURED } from "@/features/site/content";
 import AppLink from "@/shared/components/core/AppLink";
@@ -47,7 +48,7 @@ export default function FeaturedSection({ slides, uf }: FeaturedSectionProps) {
                 {image ? (
                   <Media
                     src={image.src}
-                    alt={`${property.type.label} en ${property.location.city.label}: foto destacada`}
+                    alt={`${property.type.label} en venta en ${placeLabel(property)}: foto destacada`}
                     title={property.title}
                     width={1600}
                     height={1000}

@@ -1,7 +1,7 @@
 import "server-only";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { ImageResponse } from "next/og";
+import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { SITE } from "@/shared/constants/site";
 
@@ -44,6 +44,23 @@ export async function toJpeg(image: ImageResponse): Promise<Response> {
   const headers = new Headers(image.headers);
   headers.set("content-type", "image/jpeg");
   return new Response(new Uint8Array(jpeg), { headers });
+}
+
+/** Imagen social de texto (paginas legales y de busqueda), con el mismo titulo y descripcion que la pagina. */
+export async function textOgImage(title: string, description: string) {
+  const brand = await ogBrand();
+  return new ImageResponse(
+    (
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "100%", height: "100%", padding: "56px 64px 72px", backgroundImage: OG_BACKGROUND, borderBottom: `6px solid ${OG_COLORS.gold}`, color: OG_COLORS.white }}>
+        {brand}
+        <div style={{ display: "flex", flexDirection: "column", gap: 24, maxWidth: 1000 }}>
+          <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2 }}>{title}</div>
+          <div style={{ fontSize: 30, lineHeight: 1.4, color: OG_COLORS.muted }}>{description}</div>
+        </div>
+      </div>
+    ),
+    OG_SIZE,
+  );
 }
 
 /** Monograma y nombre, como en la barra superior del sitio. */

@@ -24,7 +24,6 @@ export default async function AboutSection() {
               {ABOUT.title}
             </h2>
             <p className="mt-5 max-w-2xl text-xl leading-relaxed font-medium">{ABOUT.lead}</p>
-            <p className="mt-4 max-w-xl text-lg text-muted">{ABOUT.aside}</p>
             <p className="mt-4 max-w-xl font-semibold text-accent">{ABOUT.note}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <span className="flex items-center gap-3 rounded-full bg-surface py-2 pr-6 pl-2 shadow-soft">

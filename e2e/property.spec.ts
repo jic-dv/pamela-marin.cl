@@ -172,7 +172,8 @@ test.describe("detalle de propiedad", () => {
 });
 
 test.describe("etiquetas de enlaces, imagenes y redes", () => {
-  const paths = ["/", `/propiedades/${SLUG}`, "/privacidad", "/terminos", "/cookies"];
+  // En el catalogo de ejemplo la unica pagina de busqueda con fichas suficientes es la del sur.
+  const paths = ["/", `/propiedades/${SLUG}`, "/propiedades-en-el-sur-de-chile", "/privacidad", "/terminos", "/cookies"];
 
   test("todo enlace lleva title y toda imagen lleva alt y title", async ({ page }) => {
     for (const path of paths) {
@@ -214,13 +215,42 @@ test.describe("etiquetas de enlaces, imagenes y redes", () => {
   });
 });
 
+test.describe("paginas de busqueda", () => {
+  const PATH = "/propiedades-en-el-sur-de-chile";
+
+  test("titulo, canonical, datos estructurados, fichas y enlace desde el pie", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("footer").getByRole("link", { name: "Propiedades en el sur" }).click();
+    await expect(page).toHaveURL(new RegExp(`${PATH}$`), { timeout: 15_000 });
+    // Las etiquetas se miden con carga directa, como las lee un buscador.
+    await page.goto(PATH);
+    await expect(page.locator("h1")).toHaveCount(1);
+    const title = await page.title();
+    expect(title.length).toBeGreaterThanOrEqual(50);
+    expect(title.length).toBeLessThanOrEqual(60);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${PATH}$`));
+    const json = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? "{}");
+    const list = json["@graph"][0].mainEntity;
+    expect(list.numberOfItems).toBe(await page.locator("main article").count());
+    expect(list.numberOfItems).toBeGreaterThan(1);
+    const results = await new AxeBuilder({ page }).exclude("[data-decorative]").analyze();
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+  });
+
+  test("una pagina sin fichas o inventada responde 404", async ({ request }) => {
+    expect((await request.get("/casas-en-chiloe")).status()).toBe(404);
+    expect((await request.get("/lo-que-sea")).status()).toBe(404);
+  });
+});
+
 test.describe("rutas de soporte", () => {
   test("legales, sitemap, robots y llms.txt", async ({ request }) => {
     for (const path of ["/privacidad", "/terminos", "/cookies"]) expect((await request.get(path)).status()).toBe(200);
 
     const sitemap = await (await request.get("/sitemap.xml")).text();
     expect(sitemap).toContain(`/propiedades/${SLUG}`);
-    expect(sitemap.match(/<loc>/g)?.length).toBe(16);
+    expect(sitemap.match(/<loc>/g)?.length).toBe(17);
+    expect(sitemap).toContain("/propiedades-en-el-sur-de-chile");
 
     const robots = await (await request.get("/robots.txt")).text();
     expect(robots).toContain("Disallow: /");

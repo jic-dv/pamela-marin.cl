@@ -50,6 +50,8 @@ export const propertyRecordSchema = z.looseObject({
   id: z.string().regex(/^\d{1,9}$/),
   /** Codigo de la ficha en el sistema de la corredora (ej. "KP618243"). */
   reference: z.string().min(1).optional(),
+  /** Codigo de la ficha principal cuando este aviso repite el mismo inmueble (SEO: canonica hacia ella). */
+  duplicateOf: z.string().regex(/^\d{1,9}$/).optional(),
   /** Datos propios de cada propiedad que no tienen un campo fijo: se publican tal cual, como etiqueta y valor. */
   attributes: z.array(z.object({ label: z.string().min(1), value: z.string().min(1) })).default([]),
   propertyTitle: z.string().min(1),

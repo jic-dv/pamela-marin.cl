@@ -19,12 +19,14 @@ type PageMetadata = {
   path: string;
   type?: "website" | "article";
   noindex?: boolean;
+  keywords?: string[];
 };
 
-export function buildMetadata({ title, description, path, type = "website", noindex = false }: PageMetadata): Metadata {
+export function buildMetadata({ title, description, path, type = "website", noindex = false, keywords }: PageMetadata): Metadata {
   return {
     title,
     description,
+    keywords,
     alternates: { canonical: path },
     robots: noindex ? { index: false, follow: true } : undefined,
     openGraph: { title, description, url: path, type, locale: "es_CL" },

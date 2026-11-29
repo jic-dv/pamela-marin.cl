@@ -1,6 +1,8 @@
 import "server-only";
 import type { Property } from "@/features/properties/schemas/property";
+import { isInChiloe } from "@/features/properties/utils/geo";
 import { buildPropertyDescription } from "@/features/properties/utils/seo";
+import { BRAND_NAMES } from "@/features/seo/keywords";
 import { SITE } from "@/shared/constants/site";
 import { absoluteUrl } from "@/shared/lib/seo";
 
@@ -13,10 +15,13 @@ function agent(): JsonLd {
     "@type": "RealEstateAgent",
     "@id": absoluteUrl(`/${AGENT_ID}`),
     name: SITE.name,
+    alternateName: BRAND_NAMES,
+    description: `Corretaje de propiedades en Chiloé y el sur de Chile: venta de terrenos, parcelas, campos y casas, y gestión de arriendos.`,
     url: absoluteUrl("/"),
     telephone: SITE.phoneHref.replace("tel:", ""),
     email: SITE.email,
-    areaServed: SITE.coverage.map((zone) => `${zone}, Chile`),
+    areaServed: [...SITE.coverage, "Región de Los Lagos"].map((zone) => `${zone}, Chile`),
+    knowsAbout: ["Venta de terrenos en Chiloé", "Parcelas en el sur de Chile", "Campos agrícolas en Chiloé", "Casas en Chiloé"],
     address: { "@type": "PostalAddress", streetAddress: SITE.address.street, addressLocality: SITE.address.city, addressRegion: SITE.address.region, addressCountry: "CL" },
     geo: { "@type": "GeoCoordinates", latitude: SITE.address.lat, longitude: SITE.address.lng },
     logo: absoluteUrl(SITE.logo),
@@ -32,7 +37,7 @@ export function buildHomeJsonLd(properties: Property[]): JsonLd {
     "@context": "https://schema.org",
     "@graph": [
       agent(),
-      { "@type": "WebSite", "@id": absoluteUrl("/#sitio"), url: absoluteUrl("/"), name: SITE.name, inLanguage: SITE.locale, publisher: { "@id": absoluteUrl(`/${AGENT_ID}`) } },
+      { "@type": "WebSite", "@id": absoluteUrl("/#sitio"), url: absoluteUrl("/"), name: SITE.name, alternateName: BRAND_NAMES, inLanguage: SITE.locale, publisher: { "@id": absoluteUrl(`/${AGENT_ID}`) } },
       {
         "@type": "ItemList",
         name: "Propiedades disponibles",
@@ -72,6 +77,7 @@ export function buildPropertyJsonLd(property: Property): JsonLd[] {
       contentLocation: {
         "@type": "Place",
         name: property.location.publicName,
+        ...(isInChiloe(property) ? { containedInPlace: { "@type": "Place", name: "Chiloé" } } : {}),
         address: {
           "@type": "PostalAddress",
           addressLocality: property.location.city.label,

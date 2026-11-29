@@ -180,7 +180,7 @@ export default function ContactForm() {
       </Button>
 
       <p className="mt-4 text-sm text-muted">
-        Este sitio no guarda tu mensaje: se abre WhatsApp con el texto listo para enviar. Cómo tratamos tus datos en la{" "}
+        Usamos tu nombre, teléfono, motivo y mensaje solo para responder tu consulta y coordinar lo que pidas. Este sitio no los guarda: al enviar autorizas ese uso y se abre WhatsApp (Meta) con el texto listo. Tus derechos están en la{" "}
         <AppLink href="/privacidad" title="Leer cómo se tratan los datos personales en este sitio" className="font-semibold text-link underline underline-offset-4">
           política de privacidad
         </AppLink>

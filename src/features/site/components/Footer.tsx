@@ -18,7 +18,7 @@ const contacts: { icon: IconName; label: string; value: string; href: string; ti
 ];
 
 /** Footer negro y dorado: llamada a vender, logo completo, contacto verificado, secciones y legal. */
-export default function Footer() {
+export default function Footer({ searches }: { searches: readonly { href: string; label: string; title: string }[] }) {
   return (
     <footer className="relative overflow-hidden bg-ink pt-16 pb-20 text-on-ink [--color-focus:var(--color-gold)]">
       <div className="container-page">
@@ -123,7 +123,22 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-gold/20 py-6 text-sm text-on-ink-muted sm:flex-row sm:items-center sm:justify-between">
+        {searches.length > 0 ? (
+          <nav aria-label="Búsquedas por tipo y zona" className="mt-14 border-t border-gold/20 pt-8">
+            <p className={heading}>Propiedades en Chiloé y el sur de Chile</p>
+            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5">
+              {searches.map((item) => (
+                <li key={item.href}>
+                  <AppLink href={item.href} title={item.title} className={link}>
+                    {item.label}
+                  </AppLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
+
+        <div className="mt-8 flex flex-col gap-4 border-t border-gold/20 py-6 text-sm text-on-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.name}.
           </p>

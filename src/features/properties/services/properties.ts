@@ -57,6 +57,17 @@ export async function getAllProperties(): Promise<Property[]> {
   return loadAll();
 }
 
+/** Fichas para buscadores: sin los avisos que repiten un inmueble ya publicado. */
+export async function getIndexableProperties(): Promise<Property[]> {
+  return (await loadAll()).filter((item) => !item.duplicateOf);
+}
+
+/** Direccion que debe indexarse para una ficha: la propia o la de la ficha principal si es un duplicado. */
+export async function getCanonicalPath(property: Property): Promise<string> {
+  const main = property.duplicateOf ? (await loadAll()).find((item) => item.id === property.duplicateOf) : undefined;
+  return `/propiedades/${(main ?? property).slug}`;
+}
+
 function countBy(items: readonly Property[], pick: (item: Property) => { slug: string; label: string; group?: string }): FilterOption[] {
   const map = new Map<string, FilterOption>();
   for (const item of items) {

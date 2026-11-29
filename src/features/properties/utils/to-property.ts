@@ -94,6 +94,7 @@ export function toProperty(record: PropertyRecord): Property {
     features: [...new Set(features)],
     attributes: record.attributes,
     reference: record.reference ?? null,
+    duplicateOf: record.duplicateOf,
     images: [...record.images]
       .sort((a, b) => a.number - b.number || Number(a.id) - Number(b.id))
       .map((image) => ({ id: image.id, src: image.path })),

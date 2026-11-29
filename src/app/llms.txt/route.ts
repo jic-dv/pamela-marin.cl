@@ -1,5 +1,6 @@
 import { getAllProperties } from "@/features/properties/services/properties";
 import { priceSuffix } from "@/features/properties/utils/operation";
+import { getCollections } from "@/features/seo/services";
 import { SERVICES, STAFF } from "@/features/site/content";
 import { SITE } from "@/shared/constants/site";
 import { formatPrice } from "@/shared/lib/format";
@@ -7,7 +8,7 @@ import { absoluteUrl } from "@/shared/lib/seo";
 
 // Google Search ignora llms.txt; se mantiene como resumen legible para otros sistemas.
 export async function GET() {
-  const properties = await getAllProperties();
+  const [properties, collections] = await Promise.all([getAllProperties(), getCollections()]);
   const lines = [
     `# ${SITE.name}`,
     "",
@@ -31,6 +32,9 @@ export async function GET() {
     `- [Politica de privacidad](${absoluteUrl("/privacidad")})`,
     `- [Terminos y condiciones](${absoluteUrl("/terminos")})`,
     `- [Politica de cookies](${absoluteUrl("/cookies")})`,
+    "",
+    "## Busquedas por tipo y zona",
+    ...collections.map(({ collection, properties: items }) => `- [${collection.h1}](${absoluteUrl(`/${collection.slug}`)}): ${items.length} publicaciones. ${collection.description}`),
     "",
     "## Propiedades",
     ...properties.map((property) => `- [${property.title}](${absoluteUrl(`/propiedades/${property.slug}`)}): ${property.type.label} en ${property.operation.label.toLowerCase()} en ${property.location.city.label}, ${formatPrice(property.price, property.currency)} ${priceSuffix(property.operation.slug)}`),

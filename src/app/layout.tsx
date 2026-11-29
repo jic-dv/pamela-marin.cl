@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
+import { getCollections } from "@/features/seo/services";
 import ContactDock from "@/features/site/components/ContactDock";
 import Footer from "@/features/site/components/Footer";
 import Header from "@/features/site/components/Header";
@@ -14,7 +15,7 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", displa
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.SITE_URL),
-  title: { default: `Propiedades en venta y arriendo | ${SITE.name}`, template: "%s" },
+  title: { default: `Propiedades en venta en Chiloé | ${SITE.name}`, template: "%s" },
   applicationName: SITE.name,
   authors: [{ name: SITE.agent }],
   creator: SITE.agent,
@@ -34,6 +35,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // Con CSP por nonce toda ruta debe renderizarse por request; si no, el HTML no llevaria el nonce.
   await connection();
+  const searches = (await getCollections()).map(({ collection }) => ({ href: `/${collection.slug}`, label: collection.label, title: collection.h1 }));
 
   return (
     <html lang="es-CL" className={manrope.variable}>
@@ -45,7 +47,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <main id="contenido" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <Footer />
+        <Footer searches={searches} />
         <ContactDock />
         <RevealObserver />
       </body>

@@ -17,6 +17,16 @@ import { property118342945 } from "./118342945";
 import { property118316976 } from "./118316976";
 import { property118010334 } from "./118010334";
 import { property115462003 } from "./115462003";
+import { property112316980 } from "./112316980";
+import { property98398979 } from "./98398979";
+import { property126252785 } from "./126252785";
+import { property146303894 } from "./146303894";
+import { property149639743 } from "./149639743";
+import { property149637085 } from "./149637085";
+import { property119321333 } from "./119321333";
+import { property126452352 } from "./126452352";
+import { property116880396 } from "./116880396";
+import { property150064136 } from "./150064136";
 
 /**
  * Catalogo real. Para publicar una propiedad: importar sus fotos (`scripts/import-property-photos.mjs`), crear
@@ -24,7 +34,7 @@ import { property115462003 } from "./115462003";
  * Lo que no tenga campo propio en `characteristics` va en `attributes` como pares etiqueta y valor, y aparece en la
  * ficha y en el buscador sin tocar mas codigo. Solo `features/properties/services` importa este modulo.
  */
-const data = [property618243, property618204, property608491, property605292, property602950, property593560, property560124, property560122, property556855, property121710849, property91430907, property90871772, property118537303, property118442586, property118342945, property118316976, property118010334, property115462003];
+const data = [property618243, property618204, property608491, property605292, property602950, property593560, property560124, property560122, property556855, property121710849, property91430907, property90871772, property118537303, property118442586, property118342945, property118316976, property118010334, property115462003, property112316980, property98398979, property126252785, property146303894, property149639743, property149637085, property119321333, property126452352, property116880396, property150064136];
 
 export const catalog = {
   data,

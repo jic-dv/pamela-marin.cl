@@ -51,12 +51,12 @@ export const ABOUT_POINTS: readonly {
   {
     icon: "pin",
     title: "Cobertura en 4 zonas de Chile",
-    text: "Presencia inmobiliaria en distintas zonas de Chile: Chiloé, Santiago, Concepción y Antofagasta.",
+    text: "Presencia inmobiliaria en distintas zonas de Chile: Chiloé, Concepción y Antofagasta.",
   },
   {
     icon: "megaphone",
     title: "Difusión profesional",
-    text: "Publicación en más de 20 portales inmobiliarios y redes sociales, para que tu propiedad llegue a más personas.",
+    text: "Publicación en varios portales inmobiliarios y redes sociales, para que tu propiedad llegue a más personas.",
   },
 ];
 
@@ -151,7 +151,7 @@ export const CONTACT = {
 export const FOOTER = {
   cta: "¿Quieres vender o arrendar tu propiedad?",
   ctaText:
-    "Publicación en más de 20 portales inmobiliarios y redes sociales, para que tu propiedad llegue a más personas.",
+    "Publicación en varios portales inmobiliarios y redes sociales, para que tu propiedad llegue a más personas.",
   button: "Contáctanos",
   about:
     "Gestión inmobiliaria personalizada para la venta y arriendo de propiedades en Chile. Atención cercana y difusión profesional para cada propiedad.",

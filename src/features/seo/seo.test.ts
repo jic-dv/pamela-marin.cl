@@ -26,6 +26,10 @@ describe("SEO de las fichas reales", () => {
     expect(quemchi && buildPropertyDescription(quemchi)).toContain("Chiloé");
   });
 
+  it("no repite el lugar cuando comuna y region coinciden", () => {
+    for (const description of indexable.map(buildPropertyDescription)) expect(description).not.toMatch(/en ([^,:]+), \1:/);
+  });
+
   it("cada duplicado apunta a una ficha principal que existe", () => {
     for (const property of properties.filter((item) => item.duplicateOf)) {
       expect(indexable.some((item) => item.id === property.duplicateOf)).toBe(true);

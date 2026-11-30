@@ -8,8 +8,8 @@ export const SITE = {
   agentFirstName: "Pamela",
   tagline: "Gestión inmobiliaria personalizada en Chiloé y otras zonas de Chile",
   /** Zonas donde trabaja la corredora. */
-  coverage: ["Chiloé", "Santiago", "Concepción", "Antofagasta"],
-  coverageLabel: "Chiloé, Santiago, Concepción y Antofagasta",
+  coverage: ["Chiloé", "Concepción", "Antofagasta"],
+  coverageLabel: "Chiloé, Concepción y Antofagasta",
   locale: "es-CL",
   phoneDisplay: "+56 9 5973 0585",
   phoneHref: "tel:+56959730585",

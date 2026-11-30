@@ -1,3 +1,4 @@
+import ReservedBadge from "@/features/properties/components/ReservedBadge";
 import type { Property } from "@/features/properties/schemas/property";
 import { priceSuffix } from "@/features/properties/utils/operation";
 import AppLink from "@/shared/components/core/AppLink";
@@ -28,7 +29,8 @@ const half = "gap-1.5 px-2 text-sm";
 export default function ContactCard({ property, quote, pageUrl }: ContactCardProps) {
   const price = buildPriceView(property.price, property.currency, quote?.value ?? null);
   const suffix = priceSuffix(property.operation.slug);
-  const question = `Hola ${SITE.agentFirstName}, me interesa esta propiedad: ${property.title} (${pageUrl}). ¿Sigue disponible?`;
+  const ask = property.reserved ? "Vi que está reservada, ¿me avisan si vuelve a estar disponible?" : "¿Sigue disponible?";
+  const question = `Hola ${SITE.agentFirstName}, me interesa esta propiedad: ${property.title} (${pageUrl}). ${ask}`;
 
   return (
     <aside aria-label="Precio y contacto" className="overflow-hidden rounded-[2rem] border border-line bg-surface shadow-raised">
@@ -49,6 +51,7 @@ export default function ContactCard({ property, quote, pageUrl }: ContactCardPro
 
       <div className="p-5 sm:p-6">
         <div className="px-1">
+          {property.reserved ? <ReservedBadge className="mb-3 px-4 py-2 text-sm" /> : null}
           <p className="text-sm font-medium text-muted">Precio de {property.operation.label.toLowerCase()}</p>
           <p className="mt-1 text-4xl leading-tight font-bold tracking-tight">
             {price.primary}

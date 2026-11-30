@@ -30,6 +30,8 @@ describe("properties service (mock)", () => {
     const agricultural = all.find((item) => item.id === "1206");
     expect(agricultural?.slug).toBe("campo-de-12-hectareas-con-huerto-de-manzanos-en-osorno-1206");
     expect(agricultural?.facts.landM2).toBe(120_000);
+    // Una reservada se sigue publicando, marcada como tal.
+    expect(all.filter((item) => item.reserved).map((item) => item.id)).toEqual(["1206"]);
     expect(await getPropertyBySlug(agricultural?.slug ?? "")).toEqual(agricultural);
     expect(await getPropertyBySlug("no-existe-1")).toBeNull();
   });

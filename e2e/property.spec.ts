@@ -215,6 +215,19 @@ test.describe("etiquetas de enlaces, imagenes y redes", () => {
   });
 });
 
+test.describe("propiedad reservada", () => {
+  test("lleva la insignia en la ficha y el mensaje de WhatsApp lo menciona", async ({ page }) => {
+    await page.goto("/propiedades/campo-de-12-hectareas-con-huerto-de-manzanos-en-osorno-1206");
+    const contact = page.getByRole("complementary", { name: "Precio y contacto" });
+    await expect(contact.getByText("Reservada", { exact: true })).toBeVisible();
+    const href = await contact.getByRole("link", { name: /Consultar por WhatsApp/ }).getAttribute("href");
+    expect(decodeURIComponent(href ?? "")).toContain("está reservada");
+    expect(await page.locator('script[type="application/ld+json"]').first().textContent()).toContain("schema.org/Reserved");
+    const results = await new AxeBuilder({ page }).exclude("[data-decorative]").analyze();
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+  });
+});
+
 test.describe("paginas de busqueda", () => {
   const PATH = "/propiedades-en-el-sur-de-chile";
 

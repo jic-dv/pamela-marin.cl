@@ -34,6 +34,7 @@ export function propertyText(property: Property): string {
       property.currency,
       `PM-${property.id}`,
       property.highlighted ? "destacada" : "",
+      property.reserved ? "reservada" : "",
     ].join(" "),
   );
 }

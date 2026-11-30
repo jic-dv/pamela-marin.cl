@@ -415,6 +415,66 @@ html:has(.hx-sheet[open]) {
   }
 }
 
+/*
+ * Drone (DroneSection): al aparecer la seccion, y al pasar el puntero, las helices giran, el drone se eleva y se
+ * enciende su vista. Dura menos de 5 s y termina solo (WCAG 2.2.2, sin boton de pausa). Solo scale/translate/opacity.
+ */
+@keyframes hx-rotor {
+  50% {
+    scale: 0.12 1;
+  }
+}
+/* Mismo giro con otro nombre: un nombre distinto es lo que reinicia la animacion al pasar el puntero. */
+@keyframes hx-rotor-again {
+  50% {
+    scale: 0.12 1;
+  }
+}
+@keyframes hx-flight {
+  from {
+    translate: 0 26px;
+  }
+  45% {
+    translate: 0 -8px;
+  }
+  72% {
+    translate: 0 3px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes hx-beam {
+  from,
+  35% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.5;
+  }
+}
+.hx-rotor {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-revealed="anim"] .hx-rotor {
+    animation: hx-rotor 170ms linear 24;
+  }
+  [data-revealed="anim"] .hx-flight {
+    animation: hx-flight 3.6s var(--ease-standard) backwards;
+  }
+  [data-revealed="anim"] .hx-beam {
+    animation: hx-beam 4s var(--ease-standard) backwards;
+  }
+  [data-revealed] .group:hover .hx-rotor {
+    animation: hx-rotor-again 170ms linear 18;
+  }
+}
+
 /* Barra de proporcion (cantidad por tipo) con <progress>: el ancho sale del valor, sin atributo style. */
 .hx-bar {
   appearance: none;

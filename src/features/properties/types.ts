@@ -18,6 +18,7 @@ export type MapMarker = {
   priceNote: string;
   priceAlt: string | null;
   operation: { slug: string; label: string };
+  reserved: boolean;
   type: string;
   place: string;
   facts: string[];

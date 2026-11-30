@@ -14,6 +14,7 @@ import { buildSearchQuery } from "@/features/properties/utils/search-query";
 import { HOME_KEYWORDS } from "@/features/seo/keywords";
 import AboutSection from "@/features/site/components/AboutSection";
 import ContactSection from "@/features/site/components/ContactSection";
+import DroneSection from "@/features/site/components/DroneSection";
 import PurposeSection from "@/features/site/components/PurposeSection";
 import ServicesSection from "@/features/site/components/ServicesSection";
 import StaffSection from "@/features/site/components/StaffSection";
@@ -88,6 +89,7 @@ export default async function HomePage({ searchParams }: PageProps) {
       <AboutSection />
       <PurposeSection />
       <ServicesSection />
+      <DroneSection />
       <StaffSection />
       <ContactSection />
     </>

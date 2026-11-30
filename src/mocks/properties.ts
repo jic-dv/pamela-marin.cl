@@ -271,7 +271,7 @@ export const catalog = {
       highlighted: true,
       createdAt: "2026-11-02T12:15:00.000Z",
       updatedAt: "2026-11-03T12:15:00.000Z",
-      propertyStatus: { id: "4", name: "Activa" },
+      propertyStatus: { id: "reservada", name: "Reservada" },
       characteristics: {
         hectares: 12,
         landShape: "Semiplano",

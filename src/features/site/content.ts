@@ -50,7 +50,7 @@ export const ABOUT_POINTS: readonly {
   },
   {
     icon: "pin",
-    title: "Cobertura en 4 zonas de Chile",
+    title: "Cobertura en 3 zonas de Chile",
     text: "Presencia inmobiliaria en distintas zonas de Chile: Chiloé, Concepción y Antofagasta.",
   },
   {
@@ -139,6 +139,17 @@ export const STAFF = {
   imageTitle: "Regularización de propiedades en Chiloé",
   cta: "Consultar por regularización",
   message: "quiero consultar por la regularización de una propiedad en Chiloé.",
+} as const;
+
+/** Servicio anunciado y aun no disponible: no prometer fechas, precios ni equipos. */
+export const DRONE = {
+  label: "Próximamente",
+  title: "Servicio de drone",
+  intro:
+    "Pronto podrás mostrar tu propiedad desde el aire, con una vista completa del terreno, sus accesos y su entorno.",
+  benefitsLabel: "Qué podrás ver",
+  benefits: ["Fotografías aéreas", "Video aéreo", "Terreno y entorno"],
+  illustration: "Ilustración de un drone que fotografía una casa desde el aire",
 } as const;
 
 export const CONTACT = {

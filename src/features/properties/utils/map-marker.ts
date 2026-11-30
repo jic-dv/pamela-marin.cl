@@ -23,6 +23,7 @@ export function toMapMarker(property: Property, uf: number | null): MapMarker {
     priceNote: priceSuffix(property.operation.slug),
     priceAlt: price.secondary,
     operation: property.operation,
+    reserved: property.reserved,
     type: property.type.label,
     published: formatShortDate(property.createdAt),
     place: [publicName, city.label, region].filter(Boolean).join(", "),

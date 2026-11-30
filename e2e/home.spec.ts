@@ -740,7 +740,8 @@ test.describe("home", () => {
     await expect(footer.getByRole("link", { name: "Instagram" })).toHaveAttribute("href", "https://www.instagram.com/pamelamarinpropiedades");
     await expect(footer.getByRole("link", { name: "Facebook" })).toHaveAttribute("href", /facebook\.com/);
     await expect(footer.getByRole("link", { name: "TikTok" })).toHaveAttribute("href", /tiktok\.com/);
-    await expect(page.locator("#contacto")).toContainText("Chiloé, Santiago, Concepción y Antofagasta");
+    await expect(page.locator("#contacto")).toContainText("Chiloé, Concepción y Antofagasta");
+    await expect(page.locator("#nosotros")).toContainText("Cobertura en 3 zonas de Chile");
     await expect(page.locator("#servicios").getByRole("link", { name: "Quiero arrendar" })).toHaveAttribute("href", /wa\.me\/56959730585/);
     // Ni los servicios ni las tarjetas de "Lo que te entregamos" van numerados.
     for (const section of ["#servicios", "#nosotros"]) {
@@ -761,6 +762,22 @@ test.describe("home", () => {
     await expect(staff.getByRole("link", { name: /Consultar por regularización/ })).toHaveAttribute("href", /wa\.me\/56959730585/);
     const photo = staff.locator("img");
     await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expectNoAxeViolations(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  });
+
+  test("drone: anunciado como proximo, centrado, con ilustracion y sin botones", async ({ page }) => {
+    await page.goto("/");
+    await ready(page);
+    const drone = page.locator("#drone");
+    await drone.scrollIntoViewIfNeeded();
+    await expect(drone.getByText("Próximamente")).toBeVisible();
+    await expect(drone.getByRole("heading", { level: 2 })).toHaveText("Servicio de drone");
+    await expect(drone.getByRole("img", { name: /drone/ })).toBeVisible();
+    await expect(drone.getByRole("list", { name: "Qué podrás ver" }).getByRole("listitem")).toHaveCount(3);
+    await expect(drone.getByRole("link")).toHaveCount(0);
+    // La animacion es corta y termina sola (WCAG 2.2.2): nunca en bucle.
+    expect(await drone.evaluate((node) => node.getAnimations({ subtree: true }).every((a) => Number.isFinite(a.effect?.getComputedTiming().endTime)))).toBe(true);
     await expectNoAxeViolations(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   });

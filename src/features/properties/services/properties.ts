@@ -9,6 +9,9 @@ import { rankRelated } from "@/features/properties/utils/related";
 import { toProperty } from "@/features/properties/utils/to-property";
 import type { FilterOption, FilterOptions } from "@/features/properties/types";
 
+/** Estados que se publican. "Activa" es el de siempre; "Reservada" se muestra con su insignia. */
+const PUBLISHED = new Set(["Activa", "Reservada"]);
+
 let cache: Property[] | undefined;
 
 /**
@@ -18,7 +21,7 @@ let cache: Property[] | undefined;
 async function loadAll(): Promise<Property[]> {
   cache ??= propertiesResponseSchema
     .parse(catalog)
-    .data.filter((record) => record.propertyStatus.name === "Activa")
+    .data.filter((record) => PUBLISHED.has(record.propertyStatus.name))
     .map(toProperty);
   return cache;
 }

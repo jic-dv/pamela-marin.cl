@@ -15,6 +15,7 @@ function make(overrides: Partial<Property> & { id: string }): Property {
     currency: "CLP",
     price: 100,
     highlighted: false,
+    reserved: false,
     createdAt: "2026-01-01T00:00:00.000Z",
     updatedAt: "2026-01-01T00:00:00.000Z",
     location: { publicName: "x", city: { slug: "quinchao", label: "Quinchao" }, region: "Los Lagos", lat: 0, lng: 0 },

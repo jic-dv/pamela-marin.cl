@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { normalizeTitle } from "@/features/properties/utils/to-property";
+import { propertiesResponseSchema } from "@/features/properties/schemas/property-record";
+import { normalizeTitle, toProperty } from "@/features/properties/utils/to-property";
+import { catalog } from "@/data/properties";
+
+describe("estado de la ficha", () => {
+  it("marca como reservada solo la que tiene ese estado", () => {
+    const [record] = propertiesResponseSchema.parse(catalog).data;
+    if (!record) throw new Error("catalogo vacio");
+    expect(toProperty({ ...record, propertyStatus: { id: "4", name: "Activa" } }).reserved).toBe(false);
+    expect(toProperty({ ...record, propertyStatus: { id: "reservada", name: "Reservada" } }).reserved).toBe(true);
+  });
+});
 
 describe("normalizeTitle", () => {
   it("convierte titulos en mayusculas a Title Case con preposiciones en minuscula", () => {

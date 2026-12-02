@@ -67,7 +67,7 @@ export const COLLECTIONS: readonly Collection[] = [
     ],
     keywords: ["Campo en Chiloé", "Venta de campo", "Campo en el sur", "Agrícolas en Chiloé", "Campos agrícolas en Chiloé"],
     icon: "campo",
-    matches: (property) => isInChiloe(property) && (isType(property, "campo") || (isType(property, "terreno", "parcela") && (property.facts.landM2 ?? 0) >= FIELD_M2)),
+    matches: (property) => isInChiloe(property) && (isType(property, "campo", "agricola") || (isType(property, "terreno", "parcela") && (property.facts.landM2 ?? 0) >= FIELD_M2)),
   },
   {
     slug: "casas-en-chiloe",
@@ -95,7 +95,7 @@ export const COLLECTIONS: readonly Collection[] = [
     ],
     keywords: ["Parcelas en Chiloé baratas", "Terrenos en Chiloé precio", "Parcelas a 50 millones", "Parcelas en el sur"],
     icon: "wallet",
-    matches: (property) => isInChiloe(property) && isType(property, "terreno", "parcela") && property.currency === "CLP" && property.price <= PRICE_BAND,
+    matches: (property) => isInChiloe(property) && isType(property, "terreno", "parcela", "agricola") && property.currency === "CLP" && property.price <= PRICE_BAND,
   },
   {
     slug: "complejos-turisticos-en-los-lagos",

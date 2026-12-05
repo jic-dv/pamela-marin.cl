@@ -6,7 +6,7 @@ import type { IconName } from "@/shared/components/ui/Icon";
  */
 
 export const HERO = {
-  title: "Presencia inmobiliaria en",
+  title: "Propiedades con identidad en",
   highlight: "Chiloé y el sur de Chile",
   intro:
     "Gestión inmobiliaria personalizada para la venta y arriendo de propiedades. Atención cercana y difusión profesional para cada propiedad.",

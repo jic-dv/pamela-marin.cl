@@ -16,10 +16,10 @@ export const property149639743 = {
   typeOfOperationId: "Venta",
   typeOfPropertyId: "Terreno",
   currencyId: "CLP",
-  propertyPrice: 125000000,
+  propertyPrice: 85000000,
   highlighted: false,
   createdAt: "2026-11-19T03:00:00.000Z",
-  updatedAt: "2026-11-19T03:00:00.000Z",
+  updatedAt: "2026-12-08T03:00:00.000Z",
   propertyStatus: { id: "4", name: "Activa" },
   characteristics: {
     surface: "48400",
@@ -28,6 +28,7 @@ export const property149639743 = {
   },
   attributes: [
     { label: "Venta", value: "Terreno de 4,84 hectáreas" },
+    { label: "Precio", value: "Rebajado de $125.000.000 a $85.000.000" },
     { label: "Vista", value: "Lagunas del entorno" },
     { label: "Vertientes", value: "En su interior" },
     { label: "Luz", value: "Factibilidad" },

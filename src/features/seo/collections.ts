@@ -23,6 +23,8 @@ export type Collection = {
 };
 
 const isType = (property: Property, ...types: string[]) => types.includes(property.type.slug);
+/** Todas las paginas de busqueda son de venta: un arriendo no debe aparecer en ellas. */
+const isSale = (property: Property) => property.operation.slug === "venta";
 const PRICE_BAND = 50_000_000;
 const FIELD_M2 = 20_000;
 
@@ -39,7 +41,7 @@ export const COLLECTIONS: readonly Collection[] = [
     ],
     keywords: ["Terrenos en Chiloé", "Terreno en Chiloé", "Compra de terreno en Chiloé", "Terrenos en el sur"],
     icon: "terreno",
-    matches: (property) => isInChiloe(property) && isType(property, "terreno"),
+    matches: (property) => isSale(property) && isInChiloe(property) && isType(property, "terreno"),
   },
   {
     slug: "parcelas-en-chiloe",
@@ -53,7 +55,7 @@ export const COLLECTIONS: readonly Collection[] = [
     ],
     keywords: ["Parcelas en Chiloé", "Venta de parcelas", "Parcelas en el sur de Chile", "Venta de parcelas en el sur de Chile"],
     icon: "terreno",
-    matches: (property) => isInChiloe(property) && isType(property, "parcela"),
+    matches: (property) => isSale(property) && isInChiloe(property) && isType(property, "parcela"),
   },
   {
     slug: "campos-en-chiloe",
@@ -67,7 +69,7 @@ export const COLLECTIONS: readonly Collection[] = [
     ],
     keywords: ["Campo en Chiloé", "Venta de campo", "Campo en el sur", "Agrícolas en Chiloé", "Campos agrícolas en Chiloé"],
     icon: "campo",
-    matches: (property) => isInChiloe(property) && (isType(property, "campo", "agricola") || (isType(property, "terreno", "parcela") && (property.facts.landM2 ?? 0) >= FIELD_M2)),
+    matches: (property) => isSale(property) && isInChiloe(property) && (isType(property, "campo", "agricola") || (isType(property, "terreno", "parcela") && (property.facts.landM2 ?? 0) >= FIELD_M2)),
   },
   {
     slug: "casas-en-chiloe",
@@ -81,7 +83,7 @@ export const COLLECTIONS: readonly Collection[] = [
     ],
     keywords: ["Casas en Chiloé", "Venta de casa en Chiloé", "Casa amoblada en el sur", "Casas amobladas en Chiloé"],
     icon: "casa",
-    matches: (property) => isInChiloe(property) && isType(property, "casa"),
+    matches: (property) => isSale(property) && isInChiloe(property) && isType(property, "casa"),
   },
   {
     slug: "parcelas-y-terrenos-hasta-50-millones-en-chiloe",
@@ -95,7 +97,7 @@ export const COLLECTIONS: readonly Collection[] = [
     ],
     keywords: ["Parcelas en Chiloé baratas", "Terrenos en Chiloé precio", "Parcelas a 50 millones", "Parcelas en el sur"],
     icon: "wallet",
-    matches: (property) => isInChiloe(property) && isType(property, "terreno", "parcela", "agricola") && property.currency === "CLP" && property.price <= PRICE_BAND,
+    matches: (property) => isSale(property) && isInChiloe(property) && isType(property, "terreno", "parcela", "agricola") && property.currency === "CLP" && property.price <= PRICE_BAND,
   },
   {
     slug: "complejos-turisticos-en-los-lagos",
@@ -109,7 +111,7 @@ export const COLLECTIONS: readonly Collection[] = [
     ],
     keywords: ["Complejo turístico en Los Lagos", "Cabañas en venta en Chiloé", "Casa en Los Lagos"],
     icon: "agency",
-    matches: (property) => property.location.region === "Los Lagos" && isType(property, "negocio-turistico"),
+    matches: (property) => isSale(property) && property.location.region === "Los Lagos" && isType(property, "negocio-turistico"),
   },
   {
     slug: "propiedades-en-el-sur-de-chile",
@@ -123,7 +125,7 @@ export const COLLECTIONS: readonly Collection[] = [
     ],
     keywords: ["Venta en el sur de Chile", "Terrenos en Los Lagos", "Terrenos en el sur", "Casa en Los Lagos", "Parcelas en el sur"],
     icon: "map",
-    matches: (property) => property.location.region === "Los Lagos",
+    matches: (property) => isSale(property) && property.location.region === "Los Lagos",
   },
 ];
 

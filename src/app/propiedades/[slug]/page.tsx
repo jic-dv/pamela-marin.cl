@@ -14,6 +14,7 @@ import { getCanonicalPath, getPropertyFromParam, getRelatedProperties } from "@/
 import { getFactItems } from "@/features/properties/utils/facts";
 import { placeLabel } from "@/features/properties/utils/geo";
 import { toMapMarker } from "@/features/properties/utils/map-marker";
+import { priceSuffix } from "@/features/properties/utils/operation";
 import { SITE } from "@/shared/constants/site";
 import { buildPropertyDescription, buildPropertyTitle } from "@/features/properties/utils/seo";
 import AppLink from "@/shared/components/core/AppLink";
@@ -22,6 +23,7 @@ import JsonLd from "@/shared/components/core/JsonLd";
 import { SectionLabel } from "@/shared/components/core/Section";
 import CardCarousel from "@/shared/components/ui/CardCarousel";
 import Icon, { isIconName } from "@/shared/components/ui/Icon";
+import { formatPrice } from "@/shared/lib/format";
 import { absoluteUrl, buildMetadata } from "@/shared/lib/seo";
 import { getUfQuote } from "@/shared/lib/uf";
 
@@ -69,7 +71,13 @@ export default async function PropertyPage({ params }: PageProps) {
                 </p>
                 <PublishedDate date={property.createdAt} className="hx-rise mt-2 pl-7 [--hx-delay:180ms]" />
               </div>
-              <ShareButton className="hx-rise [--hx-delay:220ms]" />
+              <ShareButton
+                path={`/propiedades/${property.slug}`}
+                title={property.title}
+                price={[formatPrice(property.price, property.currency), priceSuffix(property.operation.slug)].filter(Boolean).join(" ")}
+                code={property.reference ?? property.id}
+                className="hx-rise [--hx-delay:220ms]"
+              />
             </header>
           </div>
         </div>

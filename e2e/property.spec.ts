@@ -32,8 +32,8 @@ test.describe("detalle de propiedad", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto(`/propiedades/${SLUG}?utm=x#descripcion`);
     await page.waitForLoadState("networkidle");
-    const button = page.getByRole("button", { name: "Compartir" });
-    await button.click();
+    await page.getByRole("button", { name: "Compartir", exact: true }).click();
+    await page.getByRole("dialog", { name: "Compartir esta propiedad" }).getByRole("button", { name: /Copiar enlace/ }).click();
     await expect(page.getByRole("status").filter({ hasText: "Enlace copiado al portapapeles" })).toBeAttached();
     const toast = page.locator("[data-toast]");
     await expect(toast).toBeVisible();
@@ -49,8 +49,45 @@ test.describe("detalle de propiedad", () => {
     await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
     await page.goto(`/propiedades/${SLUG}`);
     await page.waitForLoadState("networkidle");
-    await page.getByRole("button", { name: "Compartir" }).click();
+    await page.getByRole("button", { name: "Compartir", exact: true }).click();
+    await page.getByRole("button", { name: /Copiar enlace/ }).click();
     await expect(page.locator("[data-toast]")).toContainText("Cópialo desde la barra de direcciones");
+  });
+
+  test("compartir en redes: enlaces de WhatsApp y Facebook e imagenes para historia y publicacion", async ({ page, request }) => {
+    await page.goto(`/propiedades/${SLUG}`);
+    await page.waitForLoadState("networkidle");
+    const button = page.getByRole("button", { name: "Compartir", exact: true });
+    await button.click();
+    const panel = page.getByRole("dialog", { name: "Compartir esta propiedad" });
+    await expect(panel).toBeVisible();
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    // Modal en la capa superior del navegador: por encima del encabezado fijo y de la tarjeta lateral.
+    expect(await panel.evaluate((dialog) => dialog.matches(":modal"))).toBe(true);
+    const whatsapp = panel.getByRole("link", { name: /WhatsApp/ });
+    await expect(whatsapp).toBeFocused();
+    await expect(whatsapp).toHaveAttribute("href", new RegExp(String.raw`^https://wa\.me/\?text=.*${SLUG}`));
+    await expect(panel.getByRole("link", { name: /Facebook/ })).toHaveAttribute("href", new RegExp(String.raw`facebook\.com/sharer/sharer\.php\?u=.*${SLUG}`));
+    // Las dos vistas previas cargan la imagen generada en el servidor.
+    const previews = panel.getByRole("img");
+    await expect(previews).toHaveCount(2);
+    await expect.poll(() => previews.evaluateAll((imgs) => imgs.every((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0))).toBe(true);
+    const results = await new AxeBuilder({ page }).include("article header").exclude("[data-decorative]").analyze();
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await expect(button).toBeFocused();
+
+    for (const [format, width, height] of [["historia", 1080, 1920], ["publicacion", 1080, 1350]] as const) {
+      const response = await request.get(`/propiedades/${SLUG}/compartir/${format}.jpg`);
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toBe("image/jpeg");
+      const body = await response.body();
+      // Alto y ancho del marcador SOF de JPEG.
+      const sof = body.findIndex((byte, i) => byte === 0xff && (body[i + 1] === 0xc0 || body[i + 1] === 0xc2));
+      expect([body.readUInt16BE(sof + 7), body.readUInt16BE(sof + 5)]).toEqual([width, height]);
+    }
+    expect((await request.get(`/propiedades/${SLUG}/compartir/otra.jpg`)).status()).toBe(404);
   });
 
   test("carrusel de relacionadas: excluye la actual y avanza con las flechas", async ({ page }) => {

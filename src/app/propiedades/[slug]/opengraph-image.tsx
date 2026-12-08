@@ -21,7 +21,7 @@ export async function generateImageMetadata({ params }: { params: Params }) {
 export default async function PropertyOpengraphImage({ params }: { params: Params }) {
   const property = await getPropertyFromParam((await params).slug);
   const cover = property?.images[0]?.src;
-  const [brand, photo] = await Promise.all([ogBrand(), cover ? propertyPhoto(cover, 540, 630) : null]);
+  const [brand, photo] = await Promise.all([ogBrand(), cover ? propertyPhoto(cover, 540, 630, "left top") : null]);
   const title = property?.title ?? "";
 
   const image = new ImageResponse(

@@ -304,6 +304,8 @@ test.describe("rutas de soporte", () => {
 
     const robots = await (await request.get("/robots.txt")).text();
     expect(robots).toContain("Disallow: /");
+    // Sin indexar, igual se deja leer la vista previa de los enlaces compartidos (foto, titulo y precio).
+    expect(robots).toMatch(/User-Agent: facebookexternalhit[\s\S]*?Allow: \//);
 
     for (const icon of ["/icon.png", "/apple-icon.png", "/icon-192.png", "/icon-512.png"]) {
       const response = await request.get(icon);

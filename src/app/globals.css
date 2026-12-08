@@ -314,6 +314,44 @@ html:has(.hx-sheet[open]) {
   overflow: hidden;
 }
 
+/* Dialogo (compartir): hoja inferior en el telefono y ventana centrada desde tablet. */
+.hx-dialog {
+  width: 100%;
+  max-width: 100%;
+  max-height: 90dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2rem 2rem 0 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-raised);
+}
+@media (min-width: 40rem) {
+  .hx-dialog {
+    width: min(100% - 2rem, 50rem);
+    margin: auto;
+    border-radius: 2rem;
+  }
+}
+.hx-dialog::backdrop {
+  background: rgb(19 21 13 / 0.6);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hx-dialog[open] {
+    animation: hx-sheet 260ms var(--ease-standard);
+  }
+  @media (min-width: 40rem) {
+    .hx-dialog[open] {
+      animation: hx-pop 220ms var(--ease-standard);
+    }
+  }
+}
+html:has(.hx-dialog[open]) {
+  overflow: hidden;
+}
+
 @utility hx-skeleton {
   background: var(--color-sunken);
   animation: hx-pulse 1.6s ease-in-out infinite;

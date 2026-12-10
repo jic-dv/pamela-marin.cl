@@ -4,7 +4,7 @@ import { propertyPhotos } from "./photos";
 /**
  * Aviso 146303894 de Chilepropiedades (leido el 28-11-2026). Terreno de 5.000 m2 a orilla de laguna en Lliuco Montana.
  * https://chilepropiedades.cl/ver-publicacion/venta/quemchi/terreno/quemchi/146303894
- * Fotos: public/images/propiedades/146303894 (5, sin repetidas).
+ * Fotos: public/images/propiedades/146303894 (22, sin repetidas; precio actualizado a $25.000.000 el 10-12-2026).
  */
 export const property146303894 = {
   id: "146303894",
@@ -15,10 +15,10 @@ export const property146303894 = {
   typeOfOperationId: "Venta",
   typeOfPropertyId: "Terreno",
   currencyId: "CLP",
-  propertyPrice: 20000000,
+  propertyPrice: 25000000,
   highlighted: false,
-  createdAt: "2026-11-27T03:00:00.000Z",
-  updatedAt: "2026-11-27T03:00:00.000Z",
+  createdAt: "2026-12-10T03:00:00.000Z",
+  updatedAt: "2026-12-10T03:00:00.000Z",
   propertyStatus: { id: "4", name: "Activa" },
   characteristics: {
     surface: "5000",
@@ -41,5 +41,5 @@ export const property146303894 = {
     lat: "-42.15045176924414",
     lng: "-73.49304199218751",
   },
-  images: propertyPhotos("146303894", 5),
+  images: propertyPhotos("146303894", 22),
 } satisfies PropertyRecordInput;

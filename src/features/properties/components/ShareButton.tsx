@@ -57,6 +57,46 @@ function RowText({ label, detail }: { label: string; detail: string }) {
 }
 
 /**
+ * Vista previa de la imagen para redes. La imagen se genera en el servidor y tarda un momento: mientras llega se
+ * muestra un esqueleto con la silueta de la publicacion (el marco no cambia de medida, asi que no hay saltos) y,
+ * si falla, un aviso en vez de un cuadro negro.
+ */
+function SharePreview({ src, alt, title, ratio }: { src: string; alt: string; title: string; ratio: string }) {
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  // Si la imagen ya estaba en cache, `onLoad` pudo dispararse antes de hidratar.
+  const check = (node: HTMLImageElement | null) => {
+    if (node?.complete && node.naturalWidth > 0) setState((current) => (current === "loading" ? "ready" : current));
+  };
+  return (
+    <div className={cx("relative mx-auto h-44 overflow-hidden rounded-xl bg-sunken shadow-soft sm:h-56", ratio)} aria-busy={state === "loading"}>
+      {state === "loading" ? (
+        <div aria-hidden="true" className="hx-skeleton absolute inset-0 flex flex-col justify-end gap-2 p-3">
+          <span className="h-2.5 w-1/3 rounded-full bg-white/60" />
+          <span className="h-3.5 w-5/6 rounded-full bg-white/60" />
+          <span className="h-3.5 w-2/3 rounded-full bg-white/60" />
+          <span className="mt-1 h-5 w-1/2 rounded-full bg-white/70" />
+          <span className="mt-1 h-7 w-full rounded-full bg-white/80" />
+        </div>
+      ) : null}
+      {state === "error" ? (
+        <p className="absolute inset-0 grid place-items-center p-3 text-center text-xs font-semibold text-muted">No pudimos cargar la vista previa</p>
+      ) : null}
+      {/* eslint-disable-next-line @next/next/no-img-element -- imagen generada en el servidor, ya en su medida final */}
+      <img
+        ref={check}
+        src={src}
+        alt={alt}
+        title={title}
+        decoding="async"
+        onLoad={() => setState("ready")}
+        onError={() => setState("error")}
+        className={cx("size-full object-cover transition-opacity duration-(--duration-enter)", state === "ready" ? "opacity-100" : "opacity-0")}
+      />
+    </div>
+  );
+}
+
+/**
  * Boton "Compartir" de la ficha que abre un dialogo (hoja inferior en el telefono, ventana centrada desde tablet):
  * enviar el enlace (WhatsApp, Facebook, copiar o el menu del telefono) e imagenes listas para estados, historias y
  * publicaciones, generadas en el servidor con la foto, el precio y los datos de la ficha. En el telefono la imagen se
@@ -260,16 +300,12 @@ export default function ShareButton({ path, title, price, code, className }: Sha
               <ul className="mt-3 grid grid-cols-2 gap-3">
                 {FORMATS.map((format) => (
                   <li key={format.id} className="flex flex-col">
-                    <div className={cx("relative mx-auto h-44 overflow-hidden rounded-xl bg-ink shadow-soft sm:h-56", format.ratio)}>
-                      {/* eslint-disable-next-line @next/next/no-img-element -- imagen generada en el servidor, ya en su medida final */}
-                      <img
-                        src={`${path}/compartir/${format.id}.jpg`}
-                        alt={`Vista previa de la imagen para ${format.label.toLowerCase()}: ${title}`}
-                        title={`Imagen de ${format.size} px para ${format.detail.toLowerCase()}`}
-                        decoding="async"
-                        className="size-full object-cover"
-                      />
-                    </div>
+                    <SharePreview
+                      src={`${path}/compartir/${format.id}.jpg`}
+                      alt={`Vista previa de la imagen para ${format.label.toLowerCase()}: ${title}`}
+                      title={`Imagen de ${format.size} px para ${format.detail.toLowerCase()}`}
+                      ratio={format.ratio}
+                    />
                     <p className="mt-2 text-center text-sm font-semibold text-on-deep">{format.label}</p>
                     <p className="mb-2 text-center text-[0.6875rem] leading-tight text-on-deep-muted">{format.detail}</p>
                     <button

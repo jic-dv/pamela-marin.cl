@@ -47,7 +47,7 @@ export const property152341134 = {
     { label: "Cerca", value: "Pasarela de madera a la Isla Aucar, iglesia y parque botánico de Quemchi; humedal con observación de aves" },
   ],
   address: {
-    addressPublic: "Aucar, Quemchi",
+    addressPublic: "Aucar",
     country: { id: 1, name: "Chile" },
     city: { id: 10212, name: "Quemchi" },
     state: { id: 10, name: "Los Lagos" },

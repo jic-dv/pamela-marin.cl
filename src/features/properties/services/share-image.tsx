@@ -84,9 +84,9 @@ export async function shareImage(property: Property, format: ShareFormat): Promi
         style={{
           position: "absolute",
           left: 0,
-          top: size.photo - (story ? 640 : 420),
+          top: size.photo - (story ? 520 : 300),
           width: size.width,
-          height: story ? 640 : 420,
+          height: story ? 520 : 300,
           backgroundImage: `linear-gradient(180deg, rgba(19,21,13,0) 0%, rgba(19,21,13,0.75) 55%, ${OG_COLORS.ink} 100%)`,
         }}
       />
@@ -206,65 +206,14 @@ export async function shareImage(property: Property, format: ShareFormat): Promi
           ) : null}
         </div>
 
-        {/* Llamada a la accion: la imagen no es clicable, asi que el boton indica donde esta el enlace (el texto que
-            acompana al compartir lo lleva, y en las historias de Instagram va como sticker de enlace). */}
-        <div
-          style={{
-            marginTop: story ? 48 : 30,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: 12,
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 22,
-              width: "100%",
-              height: story ? 124 : 100,
-              borderRadius: 999,
-              backgroundImage: `linear-gradient(180deg, #f3d283 0%, ${OG_COLORS.gold} 55%, #c9a04a 100%)`,
-              color: OG_COLORS.ink,
-              fontSize: story ? 46 : 38,
-              fontWeight: 700,
-              letterSpacing: 0.5,
-              boxShadow: "0 10px 30px rgba(0,0,0,0.45)",
-            }}
-          >
-            Ver la propiedad completa
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: story ? 70 : 58,
-                height: story ? 70 : 58,
-                borderRadius: 999,
-                background: OG_COLORS.ink,
-              }}
-            >
-              <svg width={story ? 38 : 32} height={story ? 38 : 32} viewBox="0 0 24 24" fill="none" stroke={OG_COLORS.gold} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14" />
-                <path d="m13 6 6 6-6 6" />
-              </svg>
-            </div>
-          </div>
-          <div style={{ display: "flex", fontSize: story ? 30 : 26, color: OG_COLORS.muted }}>
-            {story ? "Toca el enlace de esta historia" : "Enlace en la descripción"}
-          </div>
-        </div>
-
         {/* Marca y contacto: en la historia, por encima de la barra de respuesta de Instagram. */}
         <div
           style={{
-            marginTop: story ? 40 : 28,
+            marginTop: story ? 64 : 40,
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            paddingTop: story ? 30 : 22,
+            paddingTop: story ? 36 : 28,
             borderTop: "2px solid rgba(230,189,98,0.45)",
           }}
         >

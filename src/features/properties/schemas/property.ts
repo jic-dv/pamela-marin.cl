@@ -22,8 +22,8 @@ export const propertySchema = z.object({
   currency: z.enum(["CLP", "UF"]),
   price: z.number(),
   highlighted: z.boolean(),
-  /** Con una reserva en curso: se sigue mostrando, con la insignia roja. */
-  reserved: z.boolean(),
+  /** Reservada y vendida se siguen mostrando, cada una con su insignia. */
+  status: z.enum(["activa", "reservada", "vendida"]),
   createdAt: z.string(),
   updatedAt: z.string(),
   location: z.object({

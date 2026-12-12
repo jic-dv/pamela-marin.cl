@@ -3,7 +3,7 @@ import { propertyPhotos } from "./photos";
 
 /**
  * Ficha KP560122. Origen: sitio de la corredora en KiteProp (leida el 28-11-2026).
- * Reservada desde el 30-11-2026 (aviso del cliente); para liberarla, volver a { id: "4", name: "Activa" }.
+ * Reservada desde el 30-11-2026 y vendida el 12-12-2026 (avisos del cliente).
  * https://pamelamarin58.kitepropcrm.com/site/properties/560122/oportunidad-luz-y-agua-instaladas-km-8-curaco-de-velez
  */
 export const property560122 = {
@@ -19,7 +19,7 @@ export const property560122 = {
   highlighted: false,
   createdAt: "2026-08-30T22:56:08.000Z",
   updatedAt: "2026-08-30T22:56:08.000Z",
-  propertyStatus: { id: "reservada", name: "Reservada" },
+  propertyStatus: { id: "vendida", name: "Vendida" },
   characteristics: {
     surface: "5000",
     hasElectricity: true,

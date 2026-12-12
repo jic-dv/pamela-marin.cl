@@ -72,7 +72,7 @@ export function toProperty(record: PropertyRecord): Property {
     currency: record.currencyId,
     price: record.propertyPrice,
     highlighted: record.highlighted,
-    reserved: record.propertyStatus.name === "Reservada",
+    status: record.propertyStatus.name === "Vendida" ? "vendida" : record.propertyStatus.name === "Reservada" ? "reservada" : "activa",
     createdAt: record.createdAt,
     updatedAt: record.updatedAt,
     location: {

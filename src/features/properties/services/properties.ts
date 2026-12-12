@@ -9,8 +9,8 @@ import { rankRelated } from "@/features/properties/utils/related";
 import { toProperty } from "@/features/properties/utils/to-property";
 import type { FilterOption, FilterOptions } from "@/features/properties/types";
 
-/** Estados que se publican. "Activa" es el de siempre; "Reservada" se muestra con su insignia. */
-const PUBLISHED = new Set(["Activa", "Reservada"]);
+/** Estados que se publican. "Activa" es el de siempre; "Reservada" y "Vendida" se muestran con su insignia. */
+const PUBLISHED = new Set(["Activa", "Reservada", "Vendida"]);
 
 let cache: Property[] | undefined;
 

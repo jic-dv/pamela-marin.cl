@@ -7,8 +7,9 @@ describe("estado de la ficha", () => {
   it("marca como reservada solo la que tiene ese estado", () => {
     const [record] = propertiesResponseSchema.parse(catalog).data;
     if (!record) throw new Error("catalogo vacio");
-    expect(toProperty({ ...record, propertyStatus: { id: "4", name: "Activa" } }).reserved).toBe(false);
-    expect(toProperty({ ...record, propertyStatus: { id: "reservada", name: "Reservada" } }).reserved).toBe(true);
+    expect(toProperty({ ...record, propertyStatus: { id: "4", name: "Activa" } }).status).toBe("activa");
+    expect(toProperty({ ...record, propertyStatus: { id: "reservada", name: "Reservada" } }).status).toBe("reservada");
+    expect(toProperty({ ...record, propertyStatus: { id: "vendida", name: "Vendida" } }).status).toBe("vendida");
   });
 });
 

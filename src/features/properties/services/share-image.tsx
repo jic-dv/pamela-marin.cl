@@ -111,9 +111,9 @@ export async function shareImage(property: Property, format: ShareFormat): Promi
           }}
         >
           <div style={{ display: "flex", gap: 16 }}>
-            {property.reserved ? (
-              <Pill background={RED} color={OG_COLORS.white}>
-                RESERVADA
+            {property.status !== "activa" ? (
+              <Pill background={property.status === "vendida" ? OG_COLORS.ink : RED} color={property.status === "vendida" ? OG_COLORS.gold : OG_COLORS.white} border={property.status === "vendida" ? `2px solid ${OG_COLORS.gold}` : undefined}>
+                {property.status.toUpperCase()}
               </Pill>
             ) : null}
             <Pill background={OG_COLORS.gold} color={OG_COLORS.ink}>

@@ -71,7 +71,7 @@ export function buildPropertyJsonLd(property: Property): JsonLd[] {
         "@type": "Offer",
         price: property.price,
         priceCurrency: property.currency === "UF" ? "CLF" : "CLP",
-        availability: property.reserved ? "https://schema.org/Reserved" : "https://schema.org/InStock",
+        availability: { activa: "https://schema.org/InStock", reservada: "https://schema.org/Reserved", vendida: "https://schema.org/SoldOut" }[property.status],
         seller: { "@id": absoluteUrl(`/${AGENT_ID}`) },
       },
       contentLocation: {

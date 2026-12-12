@@ -1,5 +1,5 @@
 import OperationBadge from "@/features/properties/components/OperationBadge";
-import ReservedBadge from "@/features/properties/components/ReservedBadge";
+import StatusBadge from "@/features/properties/components/StatusBadge";
 import PublishedDate from "@/features/properties/components/PublishedDate";
 import type { Property } from "@/features/properties/schemas/property";
 import { placeLabel } from "@/features/properties/utils/geo";
@@ -61,7 +61,7 @@ export default function FeaturedSection({ slides, uf }: FeaturedSectionProps) {
                 <div aria-hidden="true" data-decorative className="hx-shade pointer-events-none absolute inset-0" />
                 <div className="hx-glass-strong absolute inset-x-4 bottom-4 rounded-[1.75rem] p-5 text-ink sm:inset-x-auto sm:bottom-7 sm:left-7 sm:max-w-md sm:p-6">
                   <p className="flex flex-wrap gap-2 text-xs font-semibold">
-                    {property.reserved ? <ReservedBadge /> : null}
+                    <StatusBadge status={property.status} />
                     <OperationBadge operation={property.operation} />
                     <span className="rounded-full bg-sunken px-3 py-1.5">{property.type.label}</span>
                   </p>

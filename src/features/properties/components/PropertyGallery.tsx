@@ -1,6 +1,6 @@
 import { preload } from "react-dom";
 import Gallery, { type GalleryPhoto } from "@/features/properties/components/Gallery";
-import ReservedBadge from "@/features/properties/components/ReservedBadge";
+import StatusBadge from "@/features/properties/components/StatusBadge";
 import type { Property } from "@/features/properties/schemas/property";
 import { placeLabel } from "@/features/properties/utils/geo";
 import Icon, { isIconName } from "@/shared/components/ui/Icon";
@@ -31,12 +31,12 @@ export default function PropertyGallery({ property }: { property: Property }) {
   preload(first.main.src, { as: "image", imageSrcSet: first.main.srcSet, imageSizes: first.main.sizes, fetchPriority: "high" });
 
   const gallery = <Gallery photos={photos} title={property.title} />;
-  if (!property.reserved) return gallery;
+  if (property.status === "activa") return gallery;
   return (
     <div className="relative">
       {gallery}
       {/* Sobre la foto principal, sin tapar los clics de la galeria. */}
-      <ReservedBadge className="pointer-events-none absolute top-4 left-4 z-10 px-4 py-2 text-sm" />
+      <StatusBadge status={property.status} className="pointer-events-none absolute top-4 left-4 z-10 px-4 py-2 text-sm" />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import CardPhotos from "@/features/properties/components/CardPhotos";
 import OperationBadge from "@/features/properties/components/OperationBadge";
-import ReservedBadge from "@/features/properties/components/ReservedBadge";
+import StatusBadge from "@/features/properties/components/StatusBadge";
 import PublishedDate from "@/features/properties/components/PublishedDate";
 import type { Property } from "@/features/properties/schemas/property";
 import { priceSuffix } from "@/features/properties/utils/operation";
@@ -57,7 +57,7 @@ export default function PropertyCard({ property, uf, wide = false, swipe = true 
         )}
         <div aria-hidden="true" data-decorative className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/30 to-transparent" />
         <p className="absolute top-3 right-3 left-3 flex flex-wrap items-start gap-2 text-xs font-semibold">
-          {property.reserved ? <ReservedBadge /> : null}
+          <StatusBadge status={property.status} />
           <OperationBadge operation={property.operation} />
           <span className="hx-glass-strong inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-ink">
             <Icon name={isIconName(property.type.slug) ? property.type.slug : "casa"} className="size-3.5 text-accent" />

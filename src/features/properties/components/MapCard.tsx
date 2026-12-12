@@ -1,5 +1,5 @@
 import OperationBadge from "@/features/properties/components/OperationBadge";
-import ReservedBadge from "@/features/properties/components/ReservedBadge";
+import StatusBadge from "@/features/properties/components/StatusBadge";
 import type { MapMarker } from "@/features/properties/types";
 import AppLink from "@/shared/components/core/AppLink";
 import Icon from "@/shared/components/ui/Icon";
@@ -28,7 +28,7 @@ export default function MapCard({ marker, linked }: { marker: MapMarker; linked:
           />
         ) : null}
         <OperationBadge operation={marker.operation} className="absolute bottom-2 left-2" />
-        {marker.reserved ? <ReservedBadge className="absolute top-2 left-2" /> : null}
+        <StatusBadge status={marker.status} className="absolute top-2 left-2" />
       </div>
       <div className="grid gap-1 p-3">
         <div className="line-clamp-2 text-sm leading-snug font-semibold">{marker.title}</div>

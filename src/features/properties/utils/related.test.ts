@@ -16,7 +16,7 @@ function make(id: string, type: string, region: string, city: string, price: num
     currency,
     price,
     highlighted: false,
-    reserved: false,
+    status: "activa",
     createdAt: "2026-01-01T00:00:00.000Z",
     updatedAt: "2026-01-01T00:00:00.000Z",
     location: { publicName: "x", city: { slug: city, label: city }, region, lat: 0, lng: 0 },

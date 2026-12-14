@@ -25,6 +25,16 @@ const config: NextConfig = {
   },
   // La imagen social de cada ficha lee su foto del disco: debe viajar con esa funcion.
   outputFileTracingIncludes: { "/propiedades/\\[slug\\]/opengraph-image/**": ["./public/images/propiedades/**/*"] },
+  // Una ficha que cambia de titulo cambia de direccion: la anterior redirige para no romper enlaces compartidos.
+  async redirects() {
+    return [
+      {
+        source: "/propiedades/parcela-de-5-000-m-con-vista-al-fiordo-en-miradores-de-rilan-castro-118342945",
+        destination: "/propiedades/parcelas-con-vista-al-fiordo-de-castro-rilan-118342945",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

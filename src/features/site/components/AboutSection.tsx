@@ -1,4 +1,5 @@
 import { getAllProperties } from "@/features/properties/services/properties";
+import AboutCollage from "@/features/site/components/AboutCollage";
 import { ABOUT, ABOUT_POINTS } from "@/features/site/content";
 import AppLink from "@/shared/components/core/AppLink";
 import { buttonVariants } from "@/shared/components/core/Button";
@@ -13,6 +14,11 @@ export default async function AboutSection() {
   // Primero la portada de cada propiedad; con menos de tres, se completa con sus otras fotos.
   const shots = all.flatMap((property) => property.images.map((image, position) => ({ property, image, position })));
   const photos = [...shots.filter((shot) => shot.position === 0), ...shots.filter((shot) => shot.position > 0)].slice(0, 3);
+  const toPhoto = ({ property, image, position }: (typeof shots)[number]) => ({
+    src: image.src,
+    alt: `${property.type.label} en ${property.location.city.label}: foto ${position + 1}`,
+    title: property.title,
+  });
 
   return (
     <section id="nosotros" aria-labelledby="nosotros-title" className="overflow-hidden bg-sunken py-20 md:py-28">
@@ -49,21 +55,7 @@ export default async function AboutSection() {
           </div>
 
           <div data-reveal className="relative grid h-[24rem] grid-cols-5 grid-rows-2 gap-3 sm:h-[30rem]">
-            {photos.map(({ property, image, position }, index) => {
-              return (
-                <div key={image.src} className={`group overflow-hidden rounded-[1.75rem] bg-surface ${index === 0 ? "col-span-3 row-span-2" : "col-span-2"}`}>
-                  <Media
-                    src={image.src}
-                    alt={`${property.type.label} en ${property.location.city.label}: foto ${position + 1}`}
-                    title={property.title}
-                    width={640}
-                    height={640}
-                    sizes="(min-width: 1024px) 340px, 50vw"
-                    className="size-full object-cover transition-transform duration-700 ease-(--ease-standard) group-hover:scale-[1.06]"
-                  />
-                </div>
-              );
-            })}
+            <AboutCollage initial={photos.map(toPhoto)} pool={shots.filter((shot) => shot.position === 0 && shot.property.status !== "vendida").map(toPhoto)} />
           </div>
         </div>
 

@@ -18,7 +18,7 @@ export function proxy(request: NextRequest) {
     // Al transmitir HTML, React envuelve los fragmentos que llegan tarde dentro de un <svg> en
     // `<svg style="display:none">`. 'unsafe-hashes' + el hash de "display:none" permite solo ese atributo exacto.
     `style-src 'self' ${dev ? "'unsafe-inline'" : `'nonce-${nonce}' 'unsafe-hashes' '${HIDDEN_SEGMENT_STYLE}'`}`,
-    // Las fotos pasan por /_next/image (mismo origen). Los dos hosts de teselas son del mapa, que el usuario activa.
+    // Las fotos propias se sirven desde /images (mismo origen). Los dos hosts de teselas son del mapa, que el usuario activa.
     "img-src 'self' blob: data: https://tile.openstreetmap.org https://tile.opentopomap.org https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org",
     "font-src 'self'",
     "connect-src 'self'",

@@ -7,7 +7,7 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
@@ -19,7 +19,7 @@ const config: NextConfig = {
   turbopack: process.env.CATALOG === "mock" ? { resolveAlias: { "@/data/properties": "./src/mocks/properties.ts" } } : {},
   images: {
     formats: ["image/avif", "image/webp"],
-    // Las fotos de las fichas son propias (public/images/propiedades). Unico host remoto: Unsplash (paisaje de la
+    // Las fotos propias no pasan por el optimizador (shared/lib/image.ts); queda solo para Unsplash (paisaje de la
     // portada y catalogo de ejemplo de las pruebas).
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-**" }],
   },

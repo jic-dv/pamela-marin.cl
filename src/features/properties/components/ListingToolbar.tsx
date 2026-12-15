@@ -131,7 +131,7 @@ export default function ListingToolbar({ filters, options, everything, total }: 
         </nav>
 
         <div className="relative grid grid-cols-2 items-start gap-2 sm:flex sm:flex-wrap lg:justify-end">
-          <FilterMenu label="Zona" icon="pin" value={city?.label ?? "Todas"} active={Boolean(filters.ciudad)} panelClassName="max-h-80 overflow-y-auto overscroll-contain [scrollbar-width:thin]">
+          <FilterMenu label="Zona" icon="pin" value={city?.label ?? "Todas"} active={Boolean(filters.ciudad)} panelClassName="lg:right-0 lg:left-auto lg:origin-top-right max-h-80 overflow-y-auto overscroll-contain [scrollbar-width:thin]">
             <FilterLink keepScroll href={searchHref({ ...reset, ciudad: undefined })} title="Ver propiedades de todas las zonas" aria-current={filters.ciudad ? undefined : "true"} className={cn(menuOption, menuOptionState(!filters.ciudad))}>
               Todas las zonas
             </FilterLink>
@@ -157,7 +157,7 @@ export default function ListingToolbar({ filters, options, everything, total }: 
             ))}
           </FilterMenu>
 
-          <FilterMenu label="Precio" icon="wallet" value={priceLabel ?? "Cualquiera"} active={Boolean(priceLabel)} panelClassName="sm:w-[21rem] sm:p-4">
+          <FilterMenu label="Precio" icon="wallet" value={priceLabel ?? "Cualquiera"} active={Boolean(priceLabel)} panelClassName="sm:w-[21rem] sm:p-4 lg:right-0 lg:left-auto lg:origin-top-right">
             {/* La key reinicia los campos cuando el rango cambia desde la URL (chip, buscador o volver atras). */}
             <PriceDeckFilter key={`${filters.moneda}-${filters.min}-${filters.max}`} filters={filters} />
           </FilterMenu>

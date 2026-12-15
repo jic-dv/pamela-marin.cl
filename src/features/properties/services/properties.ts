@@ -26,12 +26,10 @@ async function loadAll(): Promise<Property[]> {
   return cache;
 }
 
-export async function getHighlightedProperties(limit = 6): Promise<Property[]> {
+/** Slider "Descubre nuevas propiedades": las publicadas mas recientes, de la ultima a la menos reciente. */
+export async function getLatestProperties(limit = 6): Promise<Property[]> {
   const all = await loadAll();
-  return sortProperties(
-    all.filter((item) => item.highlighted),
-    "recientes",
-  ).slice(0, limit);
+  return sortProperties(all, "recientes").slice(0, limit);
 }
 
 export async function searchProperties(filters: SearchFilters, uf: number | null = null): Promise<Page<Property> & { all: Property[] }> {

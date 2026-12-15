@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseSearchParams } from "@/features/properties/schemas/search-params";
 import { propertySchema } from "@/features/properties/schemas/property";
-import { getFilterOptions, getHighlightedProperties, getPropertyBySlug, searchProperties } from "@/features/properties/services/properties";
+import { getFilterOptions, getLatestProperties, getPropertyBySlug, searchProperties } from "@/features/properties/services/properties";
 
 describe("properties service (mock)", () => {
   it("el mock pasa el schema y produce modelos publicos validos", async () => {
@@ -36,8 +36,9 @@ describe("properties service (mock)", () => {
     expect(await getPropertyBySlug("no-existe-1")).toBeNull();
   });
 
-  it("destacadas y opciones de filtro salen de los datos", async () => {
-    expect((await getHighlightedProperties()).every((p) => p.highlighted)).toBe(true);
+  it("mas recientes y opciones de filtro salen de los datos", async () => {
+    const dates = (await getLatestProperties()).map((p) => p.createdAt);
+    expect(dates).toEqual([...dates].sort((a, b) => b.localeCompare(a)));
     const options = await getFilterOptions();
     expect(options.types.map((t) => t.value)).toContain("local-comercial");
     expect(options.cities.filter((c) => c.group === "Los Lagos")).toHaveLength(5);

@@ -8,6 +8,9 @@ out
 next-env.d.ts
 playwright-report
 test-results
+
+# Tamanos de fotos generados en el build
+public/images/opt/
 .vercel
 
 # Marca anterior: logo y foto de una persona real. Nunca al repositorio.

@@ -8,7 +8,7 @@ import { buildHomeJsonLd } from "@/features/properties/services/json-ld";
 import {
   getAllProperties,
   getFilterOptions,
-  getHighlightedProperties,
+  getLatestProperties,
 } from "@/features/properties/services/properties";
 import { buildSearchQuery } from "@/features/properties/utils/search-query";
 import { HOME_KEYWORDS } from "@/features/seo/keywords";
@@ -60,7 +60,7 @@ export async function generateMetadata({
 export default async function HomePage({ searchParams }: PageProps) {
   const filters = parseSearchParams(await searchParams);
   const [slides, options, all, quote] = await Promise.all([
-    getHighlightedProperties(),
+    getLatestProperties(),
     getFilterOptions(),
     getAllProperties(),
     getUfQuote(),

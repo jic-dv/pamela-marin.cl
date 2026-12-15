@@ -33,8 +33,9 @@ function thumbnail(marker: MapMarker): HTMLElement {
   image.alt = marker.title;
   image.title = `${marker.type} en ${marker.place}`;
   if (marker.thumb) {
-    if (marker.thumb.srcSet) image.srcset = marker.thumb.srcSet;
+    // `sizes` antes que `srcset`: si no, el navegador elige el tamano como si ocupara todo el ancho.
     if (marker.thumb.sizes) image.sizes = marker.thumb.sizes;
+    if (marker.thumb.srcSet) image.srcset = marker.thumb.srcSet;
     image.src = marker.thumb.src;
   }
   return image;

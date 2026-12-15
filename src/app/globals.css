@@ -263,6 +263,24 @@
   }
 }
 
+/* Relevo de fotos de "Quienes somos": la nueva aparece sobre la anterior con un destello suave. */
+@keyframes hx-swap {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hx-flash {
+  30% {
+    opacity: 0.45;
+  }
+}
+@utility hx-swap {
+  animation: hx-swap 900ms var(--ease-standard) both;
+}
+@utility hx-flash {
+  animation: hx-flash 900ms ease-out;
+}
+
 @utility hx-rise {
   animation: hx-rise var(--duration-section) var(--ease-standard) both;
   animation-delay: var(--hx-delay, 0ms);

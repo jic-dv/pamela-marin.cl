@@ -32,6 +32,9 @@ import { property152341134 } from "./152341134";
 import { property152462049 } from "./152462049";
 import { property624867 } from "./624867";
 import { property627383 } from "./627383";
+import { property627623 } from "./627623";
+import { property627632 } from "./627632";
+import { property627639 } from "./627639";
 import { property627133 } from "./627133";
 
 /**
@@ -40,7 +43,7 @@ import { property627133 } from "./627133";
  * Lo que no tenga campo propio en `characteristics` va en `attributes` como pares etiqueta y valor, y aparece en la
  * ficha y en el buscador sin tocar mas codigo. Solo `features/properties/services` importa este modulo.
  */
-const data = [property618243, property618204, property608491, property605292, property602950, property593560, property560124, property560122, property556855, property121710849, property91430907, property90871772, property118537303, property118442586, property118342945, property118316976, property118010334, property115462003, property112316980, property98398979, property126252785, property146303894, property149639743, property149637085, property119321333, property126452352, property150064136, property125986199, property151134624, property152341134, property152462049, property624867, property627133, property627383];
+const data = [property618243, property618204, property608491, property605292, property602950, property593560, property560124, property560122, property556855, property121710849, property91430907, property90871772, property118537303, property118442586, property118342945, property118316976, property118010334, property115462003, property112316980, property98398979, property126252785, property146303894, property149639743, property149637085, property119321333, property126452352, property150064136, property125986199, property151134624, property152341134, property152462049, property624867, property627133, property627383, property627623, property627632, property627639];
 
 export const catalog = {
   data,

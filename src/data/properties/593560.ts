@@ -14,7 +14,7 @@ export const property593560 = {
   typeOfOperationId: "Venta",
   typeOfPropertyId: "Casa",
   currencyId: "CLP",
-  propertyPrice: 250000000,
+  propertyPrice: 245000000,
   highlighted: true,
   createdAt: "2026-10-21T20:24:06.000Z",
   updatedAt: "2026-10-21T20:24:06.000Z",

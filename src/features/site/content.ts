@@ -106,46 +106,58 @@ export const SERVICES: readonly {
   },
 ];
 
-/** Tasacion y topografia (servicio nuevo, 2026-12-19). Textos tomados de ferko.cl; `message` abre WhatsApp ya escrito. */
+/**
+ * Tasacion y topografia (servicio nuevo, 2026-12-19). Textos del afiche de la corredora (servicios, experiencia y
+ * cobertura por provincias) y de ferko.cl (descripciones). `message` abre WhatsApp ya escrito.
+ */
 export const VALUATION = {
   label: "Nuevo servicio",
   title: "Tasación y topografía",
-  intro: "Ahora, junto a la compraventa de tu propiedad, puedes conocer cuánto vale y medir tu terreno con respaldo técnico.",
+  expert: { label: "A cargo de", name: "Fernando Kohle" },
+  intro: "Pamela Marín Propiedades suma tasaciones inmobiliarias y servicios de topografía: conoce cuánto vale tu propiedad y mide tu terreno con respaldo técnico.",
+  illustration: "Ilustración de un teodolito sobre un trípode que mide un terreno loteado con una casa, junto al mar y los cerros de Chiloé",
   panels: [
     {
-      icon: "document",
-      title: "Tasación de inmuebles",
-      text: "Valoración detallada según ubicación, estado, superficie y mercado actual. El informe cumple estándares técnicos y normativas vigentes, y sirve ante bancos, juzgados o instituciones públicas.",
-      items: ["Casas y departamentos", "Terrenos y parcelas", "Oficinas y locales comerciales", "Propiedades industriales"],
+      title: "Tasaciones inmobiliarias",
+      text: "Valoración según ubicación, estado, superficie y mercado actual. El informe sirve ante bancos, juzgados o instituciones públicas.",
+      items: [
+        { icon: "casa", label: "Casas y departamentos" },
+        { icon: "lote", label: "Terrenos y parcelas" },
+        { icon: "local-comercial", label: "Oficinas y locales comerciales" },
+        { icon: "industria", label: "Propiedades industriales" },
+      ],
       cta: "Solicitar tasación",
       message: "quiero solicitar una tasación.",
     },
     {
-      icon: "superficie",
       title: "Topografía",
-      text: "Medición técnica y planos para conocer las dimensiones, los límites y las condiciones de tu terreno. Cada servicio se aborda según las características de cada caso.",
-      items: ["Levantamiento topográfico", "Subdivisión de terrenos", "Planos topográficos", "Deslindes"],
+      text: "Medición técnica y planos para conocer las dimensiones, los límites y las condiciones de tu terreno.",
+      items: [
+        { icon: "medicion", label: "Levantamientos topográficos" },
+        { icon: "subdivision", label: "Subdivisión de terrenos" },
+        { icon: "map", label: "Planos topográficos" },
+        { icon: "deslinde", label: "Deslindes" },
+      ],
       cta: "Consultar topografía",
       message: "quiero consultar por un servicio de topografía.",
     },
   ],
-  expert: {
-    name: "Fernando Kohle",
-    role: "Tasación y topografía",
-    text: "Más de 10 años de experiencia en tasaciones de casas, departamentos, terrenos, parcelas, oficinas, locales comerciales y propiedades industriales.",
-  },
+  experience: "Más de 10 años de experiencia en tasaciones",
   coverage: {
-    title: "Cobertura en la Región de Los Lagos",
-    text: "Atendemos en estas ciudades:",
-    areas: ["Achao", "Castro", "Dalcahue", "Ancud", "Chonchi", "Quemchi", "Curaco de Vélez", "Quellón", "Puerto Montt", "Puerto Varas", "Frutillar", "Llanquihue", "Osorno", "Chaitén"],
+    title: "Cobertura: Región de Los Lagos",
+    lead: "Provincias de",
+    areas: ["Llanquihue", "Chiloé", "Osorno", "Palena"],
+    note: "y sus respectivas comunas.",
   },
 } as const satisfies {
   label: string;
   title: string;
+  expert: { label: string; name: string };
   intro: string;
-  panels: readonly { icon: IconName; title: string; text: string; items: readonly string[]; cta: string; message: string }[];
-  expert: { name: string; role: string; text: string };
-  coverage: { title: string; text: string; areas: readonly string[] };
+  illustration: string;
+  panels: readonly { title: string; text: string; items: readonly { icon: IconName; label: string }[]; cta: string; message: string }[];
+  experience: string;
+  coverage: { title: string; lead: string; areas: readonly string[]; note: string };
 };
 
 /**

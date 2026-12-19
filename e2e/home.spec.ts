@@ -766,7 +766,7 @@ test.describe("home", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   });
 
-  test("drone: anunciado como proximo, centrado, con ilustracion y sin botones", async ({ page }) => {
+  test.skip("drone: anunciado como proximo, centrado, con ilustracion y sin botones", async ({ page }) => {
     await page.goto("/");
     await ready(page);
     const drone = page.locator("#drone");

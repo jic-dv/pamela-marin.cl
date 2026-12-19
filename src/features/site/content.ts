@@ -106,6 +106,48 @@ export const SERVICES: readonly {
   },
 ];
 
+/** Tasacion y topografia (servicio nuevo, 2026-12-19). Textos tomados de ferko.cl; `message` abre WhatsApp ya escrito. */
+export const VALUATION = {
+  label: "Nuevo servicio",
+  title: "Tasación y topografía",
+  intro: "Ahora, junto a la compraventa de tu propiedad, puedes conocer cuánto vale y medir tu terreno con respaldo técnico.",
+  panels: [
+    {
+      icon: "document",
+      title: "Tasación de inmuebles",
+      text: "Valoración detallada según ubicación, estado, superficie y mercado actual. El informe cumple estándares técnicos y normativas vigentes, y sirve ante bancos, juzgados o instituciones públicas.",
+      items: ["Casas y departamentos", "Terrenos y parcelas", "Oficinas y locales comerciales", "Propiedades industriales"],
+      cta: "Solicitar tasación",
+      message: "quiero solicitar una tasación.",
+    },
+    {
+      icon: "superficie",
+      title: "Topografía",
+      text: "Medición técnica y planos para conocer las dimensiones, los límites y las condiciones de tu terreno. Cada servicio se aborda según las características de cada caso.",
+      items: ["Levantamiento topográfico", "Subdivisión de terrenos", "Planos topográficos", "Deslindes"],
+      cta: "Consultar topografía",
+      message: "quiero consultar por un servicio de topografía.",
+    },
+  ],
+  expert: {
+    name: "Fernando Kohle",
+    role: "Tasación y topografía",
+    text: "Más de 10 años de experiencia en tasaciones de casas, departamentos, terrenos, parcelas, oficinas, locales comerciales y propiedades industriales.",
+  },
+  coverage: {
+    title: "Cobertura en la Región de Los Lagos",
+    text: "Atendemos en estas ciudades:",
+    areas: ["Achao", "Castro", "Dalcahue", "Ancud", "Chonchi", "Quemchi", "Curaco de Vélez", "Quellón", "Puerto Montt", "Puerto Varas", "Frutillar", "Llanquihue", "Osorno", "Chaitén"],
+  },
+} as const satisfies {
+  label: string;
+  title: string;
+  intro: string;
+  panels: readonly { icon: IconName; title: string; text: string; items: readonly string[]; cta: string; message: string }[];
+  expert: { name: string; role: string; text: string };
+  coverage: { title: string; text: string; areas: readonly string[] };
+};
+
 /**
  * Equipo tecnico: textos del afiche de la corredora (public/images/staff/staff.webp). En `title` y `services`,
  * `key` marca las palabras que se destacan. La foto sale de `node scripts/make-staff-assets.mjs`.

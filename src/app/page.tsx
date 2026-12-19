@@ -19,6 +19,7 @@ import ContactSection from "@/features/site/components/ContactSection";
 import PurposeSection from "@/features/site/components/PurposeSection";
 import ServicesSection from "@/features/site/components/ServicesSection";
 import StaffSection from "@/features/site/components/StaffSection";
+import ValuationSection from "@/features/site/components/ValuationSection";
 import { LISTING } from "@/features/site/content";
 import JsonLd from "@/shared/components/core/JsonLd";
 import Section from "@/shared/components/core/Section";
@@ -90,6 +91,7 @@ export default async function HomePage({ searchParams }: PageProps) {
       <AboutSection />
       <PurposeSection />
       <ServicesSection />
+      <ValuationSection />
       {/* <DroneSection /> */}
       <StaffSection />
       <ContactSection />

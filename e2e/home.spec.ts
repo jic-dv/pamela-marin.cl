@@ -751,17 +751,50 @@ test.describe("home", () => {
     await expect(footer.getByRole("link", { name: /pamelamarin\.propiedades@gmail\.com/ })).toHaveAttribute("href", "mailto:pamelamarin.propiedades@gmail.com");
   });
 
+  test("tasacion y staff: dos pestanas en una banda, con teclado y ancla", async ({ page }) => {
+    await page.goto("/");
+    await ready(page);
+    const tabs = page.getByRole("tablist", { name: "Servicios técnicos" }).getByRole("tab");
+    await expect(tabs).toHaveText([/Tasación y topografía/, /Staff/]);
+    const valuation = page.locator("#tasacion");
+    await valuation.scrollIntoViewIfNeeded();
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+    await expect(valuation.getByRole("heading", { level: 2 })).toHaveText("Tasación y topografía");
+    await expect(valuation.getByText("Fernando Kohle")).toBeVisible();
+    await expect(valuation.getByRole("link", { name: /Solicitar tasación/ })).toHaveAttribute("href", /wa\.me\/56959730585/);
+    // La banda ocupa todo el ancho de la pantalla, no el contenedor.
+    const band = await page.locator("section[aria-label^='Tasación'] > div").boundingBox();
+    expect(Math.round(band?.width ?? 0)).toBe(await page.evaluate(() => document.documentElement.clientWidth));
+    await tabs.first().focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.last()).toBeFocused();
+    await expect(page.locator("#staff")).toBeVisible();
+    await expect(valuation).toBeHidden();
+    await page.keyboard.press("Home");
+    await expect(valuation).toBeVisible();
+    await expectNoAxeViolations(page);
+    await page.goto("/#staff");
+    await ready(page);
+    await expect(page.locator("#staff")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  });
+
   test("staff: regularizacion con arquitecta, alcance y consulta por WhatsApp", async ({ page }) => {
     await page.goto("/");
     await ready(page);
     const staff = page.locator("#staff");
-    await staff.scrollIntoViewIfNeeded();
-    await expect(staff.getByRole("heading", { level: 2 })).toHaveText("Regularización y gestión técnica con arquitecta de reconocida trayectoria");
-    await expect(staff.locator("h2 strong")).toHaveText(["Regularización", "gestión técnica"]);
-    await expect(staff.getByRole("list", { name: "Qué regularizamos" }).getByRole("listitem")).toHaveCount(7);
+    await expect(staff).toBeHidden();
+    await page.getByRole("tab", { name: "Staff" }).scrollIntoViewIfNeeded();
+    await page.getByRole("tab", { name: "Staff" }).click();
+    await expect(staff).toBeVisible();
+    await expect(staff.getByRole("heading", { level: 2 })).toHaveText("Regularización de propiedades");
+    await expect(staff.getByText("En la isla de Chiloé")).toBeVisible();
+    await expect(staff.getByText("Gestión técnica con arquitecta de reconocida trayectoria")).toBeVisible();
+    await expect(staff.getByRole("list", { name: "Inmuebles y proyectos" }).getByRole("listitem")).toHaveCount(4);
+    await expect(staff.getByRole("list", { name: "Subdivisiones y redes" }).getByRole("listitem")).toHaveCount(3);
+    await expect(staff.getByRole("img", { name: /casa de tejuelas/ })).toBeVisible();
     await expect(staff.getByRole("link", { name: /Consultar por regularización/ })).toHaveAttribute("href", /wa\.me\/56959730585/);
-    const photo = staff.locator("img");
-    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
     await expectNoAxeViolations(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   });

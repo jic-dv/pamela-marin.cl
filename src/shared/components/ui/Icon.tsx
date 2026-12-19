@@ -23,6 +23,7 @@ import {
   LuCrosshair,
   LuChevronDown,
   LuDownload,
+  LuDroplets,
   LuExpand,
   LuExternalLink,
   LuFactory,
@@ -58,6 +59,8 @@ import {
   LuWallet,
   LuUser,
   LuUsers,
+  LuWarehouse,
+  LuWaves,
   LuX,
   LuZoomIn,
   LuZoomOut,
@@ -131,6 +134,9 @@ const ICONS = {
   medicion: LuCrosshair,
   subdivision: LuSquareDashed,
   deslinde: LuFence,
+  galpon: LuWarehouse,
+  agua: LuDroplets,
+  alcantarillado: LuWaves,
 } as const satisfies Record<string, IconType>;
 
 export type IconName = keyof typeof ICONS;

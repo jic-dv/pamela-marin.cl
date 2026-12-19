@@ -166,34 +166,41 @@ export const VALUATION = {
  */
 export const STAFF = {
   label: "Staff",
-  title: [
-    { text: "Regularización", key: true },
-    { text: " y ", key: false },
-    { text: "gestión técnica", key: true },
-    { text: " con ", key: false },
-    { text: "arquitecta", key: false },
-    { text: " de ", key: false },
-    { text: "reconocida trayectoria", key: false },
+  title: "Regularización de propiedades",
+  place: "En la isla de Chiloé",
+  closing: "Gestión técnica con arquitecta de reconocida trayectoria",
+  illustration: "Ilustración de una casa de tejuelas junto al agua, con un plano aprobado con sello y las redes de agua potable y alcantarillado bajo el terreno",
+  groups: [
+    {
+      title: "Inmuebles y proyectos",
+      items: [
+        { icon: "casa", name: "Casas" },
+        { icon: "galpon", name: "Galpones" },
+        { icon: "local-comercial", name: "Locales comerciales" },
+        { icon: "industria", name: "Proyectos industriales" },
+      ],
+    },
+    {
+      title: "Subdivisiones y redes",
+      items: [
+        { icon: "subdivision", name: "Subdivisiones urbanas" },
+        { icon: "agua", name: "Agua potable" },
+        { icon: "alcantarillado", name: "Alcantarillado" },
+      ],
+    },
   ],
-  lead: "Regularización de propiedades en la",
-  place: "isla de Chiloé",
-  servicesLabel: "Qué regularizamos",
-  services: [
-    { name: "Casas", key: true },
-    { name: "Galpones", key: true },
-    { name: "Locales comerciales", key: true },
-    { name: "Subdivisiones urbanas", key: true },
-    { name: "Proyectos industriales", key: false },
-    { name: "Agua potable", key: false },
-    { name: "Alcantarillado", key: false },
-  ],
-  image: "/images/staff/regularizacion-casa.webp",
-  imageAlt:
-    "Casa de tejuelas de madera con corredor, rodeada de vegetación junto al agua",
-  imageTitle: "Regularización de propiedades en Chiloé",
   cta: "Consultar por regularización",
   message: "quiero consultar por la regularización de una propiedad en Chiloé.",
-} as const;
+} as const satisfies {
+  label: string;
+  title: string;
+  place: string;
+  closing: string;
+  illustration: string;
+  groups: readonly { title: string; items: readonly { icon: IconName; name: string }[] }[];
+  cta: string;
+  message: string;
+};
 
 /** Servicio anunciado y aun no disponible: no prometer fechas, precios ni equipos. */
 export const DRONE = {

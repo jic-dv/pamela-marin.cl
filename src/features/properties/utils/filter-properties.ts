@@ -57,17 +57,13 @@ export function paginate<T>(items: readonly T[], requestedPage: number, pageSize
 export type PageToken = number | "ellipsis";
 
 /**
- * Ventana de paginas que se adapta al total: siempre primera y ultima, la actual con sus vecinas y
- * puntos suspensivos en los saltos. Con pocas paginas muestra todas.
+ * Ventana de paginas de ancho fijo (hasta 7 botones, cabe en un telefono): hasta 6 paginas se muestran todas; con mas,
+ * siempre primera y ultima, y la actual con sus vecinas entre puntos suspensivos. Cerca de los extremos se muestran
+ * 4 seguidas: 1 2 3 4 ... 20, 1 ... 17 18 19 20 y, en el medio, 1 ... 9 10 11 ... 20.
  */
-export function getPageWindow(current: number, total: number, siblings = 1): PageToken[] {
-  if (total <= 5 + siblings * 2) return Array.from({ length: total }, (_, i) => i + 1);
-  const start = Math.max(2, current - siblings);
-  const end = Math.min(total - 1, current + siblings);
-  const tokens: PageToken[] = [1];
-  if (start > 2) tokens.push(start === 3 ? 2 : "ellipsis");
-  for (let page = start; page <= end; page += 1) tokens.push(page);
-  if (end < total - 1) tokens.push(end === total - 2 ? total - 1 : "ellipsis");
-  tokens.push(total);
-  return tokens;
+export function getPageWindow(current: number, total: number): PageToken[] {
+  if (total <= 6) return Array.from({ length: total }, (_, i) => i + 1);
+  if (current <= 3) return [1, 2, 3, 4, "ellipsis", total];
+  if (current >= total - 2) return [1, "ellipsis", total - 3, total - 2, total - 1, total];
+  return [1, "ellipsis", current - 1, current, current + 1, "ellipsis", total];
 }

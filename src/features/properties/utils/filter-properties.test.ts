@@ -98,12 +98,19 @@ describe("paginate", () => {
 describe("getPageWindow", () => {
   it("muestra todas las paginas cuando son pocas", () => {
     expect(getPageWindow(1, 2)).toEqual([1, 2]);
-    expect(getPageWindow(3, 7)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(getPageWindow(3, 6)).toEqual([1, 2, 3, 4, 5, 6]);
   });
-  it("agrega puntos suspensivos segun donde este la pagina actual", () => {
-    expect(getPageWindow(1, 20)).toEqual([1, 2, "ellipsis", 20]);
+  it("agrega puntos suspensivos y salta de numero segun donde este la pagina actual", () => {
+    expect(getPageWindow(1, 7)).toEqual([1, 2, 3, 4, "ellipsis", 7]);
+    expect(getPageWindow(5, 7)).toEqual([1, "ellipsis", 4, 5, 6, 7]);
+    expect(getPageWindow(1, 20)).toEqual([1, 2, 3, 4, "ellipsis", 20]);
+    expect(getPageWindow(3, 20)).toEqual([1, 2, 3, 4, "ellipsis", 20]);
+    expect(getPageWindow(4, 20)).toEqual([1, "ellipsis", 3, 4, 5, "ellipsis", 20]);
     expect(getPageWindow(10, 20)).toEqual([1, "ellipsis", 9, 10, 11, "ellipsis", 20]);
-    expect(getPageWindow(20, 20)).toEqual([1, "ellipsis", 19, 20]);
-    expect(getPageWindow(4, 20)).toEqual([1, 2, 3, 4, 5, "ellipsis", 20]);
+    expect(getPageWindow(18, 20)).toEqual([1, "ellipsis", 17, 18, 19, 20]);
+    expect(getPageWindow(20, 20)).toEqual([1, "ellipsis", 17, 18, 19, 20]);
+  });
+  it("nunca supera 7 botones, ni con cien paginas", () => {
+    for (let page = 1; page <= 100; page += 1) expect(getPageWindow(page, 100).length).toBeLessThanOrEqual(7);
   });
 });

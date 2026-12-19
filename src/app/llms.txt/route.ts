@@ -25,7 +25,7 @@ export async function GET() {
     "",
     "## Servicios",
     ...SERVICES.map((service) => `- ${service.title}: ${service.text}`),
-    `- ${STAFF.title.map((part) => part.text).join("")}. ${STAFF.lead} ${STAFF.place}: ${STAFF.services.map((service) => service.name.toLowerCase()).join(", ")}`,
+    `- ${STAFF.title} ${STAFF.place.toLowerCase()}: ${STAFF.groups.flatMap((group) => group.items.map((item) => item.name.toLowerCase())).join(", ")}. ${STAFF.closing}`,
     "",
     "## Paginas",
     `- [Inicio y listado de propiedades](${absoluteUrl("/")}): filtros por tipo, zona, precio en pesos o UF y dormitorios`,
